@@ -101,14 +101,9 @@ enum KextCatalog {
 					let semaphore = DispatchSemaphore(value: 0)
 					// Called back off the main queue so this loop can wait for it.
 					GitHub.latestRelease(owner: repository.owner, repository: repository.repository, queue: nil) { release in
-						// acidanthera publishes -DEBUG.zip before -RELEASE.zip; take the release build.
-						let zips = release?.assets.filter { $0.name.lowercased().hasSuffix(".zip") } ?? []
-						let preferred = zips.first { $0.name.uppercased().contains("RELEASE") }
-							?? zips.first { !$0.name.uppercased().contains("DEBUG") }
-							?? zips.first
-						if let asset = preferred ?? release?.assets.first {
+						if let release = release, let asset = releaseAsset(for: entry, in: release.assets) {
 							entry.downloadURL = asset.downloadURL
-							entry.downloadVersion = release?.version
+							entry.downloadVersion = release.version
 						}
 						semaphore.signal()
 					}
@@ -119,6 +114,49 @@ enum KextCatalog {
 			}
 			DispatchQueue.main.async(execute: completion)
 		}
+	}
+
+	/// The zip to download for an entry. When a repository ships several kexts (itlwm and
+	/// AirportItlwm), only the zips named after this one count; when those are built per macOS
+	/// version (AirportItlwm_..._Sonoma14.4.kext.zip), the build for the newest macOS that isn't
+	/// newer than this one, or the newest build when this macOS is newer than all of them.
+	static func releaseAsset(for entry: KextEntry, in assets: [GitHub.Asset]) -> GitHub.Asset? {
+		var zips = assets.filter { $0.name.lowercased().hasSuffix(".zip") }
+		let name = entry.name.lowercased()
+		let named = zips.filter { asset in ["_", "-", "."].contains { asset.name.lowercased().hasPrefix(name + $0) } }
+		if !named.isEmpty {
+			zips = named
+		}
+		let builds = zips.compactMap { asset in macOSVersion(of: asset.name).map { (asset, $0) } }
+		if !builds.isEmpty {
+			let running = ProcessInfo.processInfo.operatingSystemVersion
+			let current = [running.majorVersion, running.minorVersion]
+			let sorted = builds.sorted { $0.1.lexicographicallyPrecedes($1.1) }
+			return (sorted.last { !current.lexicographicallyPrecedes($0.1) } ?? sorted.last)?.0
+		}
+		// acidanthera publishes -DEBUG.zip before -RELEASE.zip; take the release build.
+		return zips.first { $0.name.uppercased().contains("RELEASE") }
+			?? zips.first { !$0.name.uppercased().contains("DEBUG") }
+			?? zips.first
+			?? assets.first
+	}
+
+	/// The macOS a per-version build is for, from the last "_" part of its name: "BigSur" → [11, 0],
+	/// "Sonoma14.4" → [14, 4].
+	private static func macOSVersion(of assetName: String) -> [Int]? {
+		let releases: [(name: String, version: [Int])] = [
+			("HighSierra", [10, 13]), ("Mojave", [10, 14]), ("Catalina", [10, 15]), ("BigSur", [11, 0]),
+			("Monterey", [12, 0]), ("Ventura", [13, 0]), ("Sonoma", [14, 0]), ("Sequoia", [15, 0]), ("Tahoe", [26, 0]),
+		]
+		var base = assetName
+		for suffix in [".zip", ".kext"] where base.lowercased().hasSuffix(suffix) {
+			base = String(base.dropLast(suffix.count))
+		}
+		guard let last = base.split(separator: "_").last,
+		      let release = releases.first(where: { last.hasPrefix($0.name) }) else { return nil }
+		let number = last.dropFirst(release.name.count).split(separator: ".").compactMap { Int($0) }
+		guard !number.isEmpty else { return release.version }
+		return number.count == 1 ? number + [0] : Array(number.prefix(2))
 	}
 
 	/// Reads the version from the project's project.pbxproj on GitHub (or SourceForge).
