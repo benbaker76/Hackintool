@@ -42,6 +42,9 @@ struct BluetoothDevice {
 	let vendorName: String
 	let deviceName: String
 	let isFirmwareLoaded: Bool
+	/// The controller port it's on ("HS12 (XHC)"), the one a USB map has to keep, even when a hub
+	/// sits in between; nil when it isn't on USB.
+	var usbPort: String?
 	let bundleID = "com.apple.iokit.IOBluetoothHostControllerTransport"
 
 	/// USB Bluetooth controllers found through their transport driver, then through ports
@@ -67,12 +70,13 @@ struct BluetoothDevice {
 
 	static let usbDeviceClasses = ["IOUSBHostDevice", "IOUSBDevice"]
 
-	init(vendorID: UInt32, deviceID: UInt32, vendorName: String, deviceName: String, isFirmwareLoaded: Bool) {
+	init(vendorID: UInt32, deviceID: UInt32, vendorName: String, deviceName: String, isFirmwareLoaded: Bool, usbPort: String? = nil) {
 		self.vendorID = vendorID
 		self.deviceID = deviceID
 		self.vendorName = vendorName
 		self.deviceName = deviceName
 		self.isFirmwareLoaded = isFirmwareLoaded
+		self.usbPort = usbPort
 	}
 
 	init(usbDevice entry: IORegistryEntry) {
@@ -85,7 +89,17 @@ struct BluetoothDevice {
 		          deviceID: deviceID,
 		          vendorName: database.vendorName(vendorID) ?? properties["USB Vendor Name"] as? String ?? "???",
 		          deviceName: database.deviceName(vendorID: vendorID, deviceID: deviceID) ?? properties["USB Product Name"] as? String ?? "???",
-		          isFirmwareLoaded: (properties["FirmwareLoaded"] ?? properties["RM,FirmwareLoaded"]) as? Bool ?? false)
+		          isFirmwareLoaded: (properties["FirmwareLoaded"] ?? properties["RM,FirmwareLoaded"]) as? Bool ?? false,
+		          usbPort: BluetoothDevice.controllerPort(of: entry))
+	}
+
+	/// The port on the USB controller above a device: the outermost AppleUSBHostPort before the
+	/// controller, so hub ports in between are skipped.
+	private static func controllerPort(of device: IORegistryEntry) -> String? {
+		let ancestors = device.ancestors()
+		guard let controllerIndex = ancestors.firstIndex(where: { $0.conforms(to: "AppleUSBHostController") }),
+		      let port = ancestors[..<controllerIndex].last(where: { $0.conforms(to: "AppleUSBHostPort") }) else { return nil }
+		return "\(port.name) (\(ancestors[controllerIndex].name))"
 	}
 
 	/// USB devices with a user client owned by bluetoothd (other than Apple's own host controller).

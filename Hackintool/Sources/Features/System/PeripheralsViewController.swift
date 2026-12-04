@@ -27,6 +27,7 @@ final class PeripheralsViewController: NSViewController, SectionContent {
 		DataColumn("DeviceName", "Device Name", width: 220) { $0.deviceName }
 			.with(image: { _ in Symbol.bluetooth.image() }),
 		DataColumn("FWLoaded", "FW Loaded", width: 80) { L($0.isFirmwareLoaded ? "Yes" : "No") },
+		DataColumn("USBPort", "USB Port", width: 100) { $0.usbPort ?? "—" },
 		DataColumn("BundleID", "Kext", width: 220) { $0.bundleID },
 	])
 

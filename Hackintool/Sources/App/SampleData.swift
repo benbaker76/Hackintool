@@ -254,7 +254,7 @@ enum SampleData {
 	]
 
 	static let bluetoothDevices = [
-		BluetoothDevice(vendorID: 0x05AC, deviceID: 0x828D, vendorName: "Apple, Inc.", deviceName: "Bluetooth USB Host Controller", isFirmwareLoaded: true),
+		BluetoothDevice(vendorID: 0x05AC, deviceID: 0x828D, vendorName: "Apple, Inc.", deviceName: "Bluetooth USB Host Controller", isFirmwareLoaded: true, usbPort: "HS10 (XHC)"),
 	]
 
 	static let graphicsDevices = [
