@@ -65,7 +65,12 @@ struct BluetoothDevice {
 			return viaPorts.map(BluetoothDevice.init(usbDevice:))
 		}
 
-		return nativeController().map { [$0] } ?? []
+		// system_profiler doesn't say where the controller is, so find its USB port separately.
+		return nativeController().map { device in
+			var device = device
+			device.usbPort = bluetoothInterfacePort()
+			return [device]
+		} ?? []
 	}
 
 	static let usbDeviceClasses = ["IOUSBHostDevice", "IOUSBDevice"]
@@ -91,6 +96,21 @@ struct BluetoothDevice {
 		          deviceName: database.deviceName(vendorID: vendorID, deviceID: deviceID) ?? properties["USB Product Name"] as? String ?? "???",
 		          isFirmwareLoaded: (properties["FirmwareLoaded"] ?? properties["RM,FirmwareLoaded"]) as? Bool ?? false,
 		          usbPort: BluetoothDevice.controllerPort(of: entry))
+	}
+
+	/// The controller port of the first USB Bluetooth controller, found by its interface class
+	/// (Wireless Controller E0h, RF 01h, Bluetooth 01h) wherever the driver stack hides it.
+	private static func bluetoothInterfacePort() -> String? {
+		for interface in IORegistryEntry.services(matching: "IOUSBHostInterface") {
+			let properties = interface.properties
+			guard IOValue.uint32(properties["bInterfaceClass"]) == 0xE0,
+			      IOValue.uint32(properties["bInterfaceSubClass"]) == 0x01,
+			      IOValue.uint32(properties["bInterfaceProtocol"]) == 0x01,
+			      let device = interface.ancestor(conformingTo: usbDeviceClasses),
+			      let port = controllerPort(of: device) else { continue }
+			return port
+		}
+		return nil
 	}
 
 	/// The port on the USB controller above a device: the outermost AppleUSBHostPort before the
