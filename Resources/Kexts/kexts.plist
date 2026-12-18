@@ -894,5 +894,15 @@
 		<key>Type</key>
 		<string>Lilu</string>
 	</dict>
+	<dict>
+		<key>Description</key>
+		<string>Standalone Intel HD Audio driver injected by OpenCore or Clover, without Lilu, AppleALC or AppleHDA</string>
+		<key>Name</key>
+		<string>IOAudioHDA</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/chris1111/IOAudioHDA</string>
+		<key>Type</key>
+		<string>Driver</string>
+	</dict>
 </array>
 </plist>
