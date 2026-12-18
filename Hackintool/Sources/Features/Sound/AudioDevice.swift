@@ -45,7 +45,7 @@ struct AudioDevice {
 	var isVoodooHDA: Bool { return deviceClass == "VoodooHDADevice" }
 
 	/// The driver behind the bundle ID, when it can be told: AppleHDA restored by SimpleHDA has
-	/// Apple's own ID, so SimpleHDA's service on IOResources tells the two apart. nil when unknown.
+	/// Apple's own ID, so whether SimpleHDA is loaded tells the two apart. nil when unknown.
 	var driverName: String? {
 		switch bundleID {
 		case "com.apple.driver.AppleHDA": return AudioDevice.isSimpleHDALoaded ? "SimpleHDA (AppleHDA)" : "AppleHDA"
@@ -61,7 +61,8 @@ struct AudioDevice {
 		#if DEBUG
 		if SampleData.isEnabled { return false }
 		#endif
-		return IORegistryEntry.firstService(matching: "SimpleHDA") != nil
+		// Its IOService doesn't stay registered, so ask for the kext itself.
+		return Kexts.isLoaded("cn.laobamac.SimpleHDA")
 	}()
 
 	/// "Realtek ALC887". IOAudioHDA has no IOHDACodecDevice to read the codec from, so fall back
@@ -108,7 +109,7 @@ struct AudioDevice {
 		}
 		let pci = controller.properties
 		deviceClass = entry.className
-		bundleID = properties["CFBundleIdentifier"] as? String
+		bundleID = properties["CFBundleIdentifier"] as? String ?? Kexts.bundleIdentifier(forClass: entry.className)
 		deviceID = (IOValue.uint32(pci["vendor-id"]) ?? 0) << 16 | (IOValue.uint32(pci["device-id"]) ?? 0)
 		subDeviceID = (IOValue.uint32(pci["subsystem-vendor-id"]) ?? 0) << 16 | (IOValue.uint32(pci["subsystem-id"]) ?? 0)
 		revisionID = IOValue.uint32(pci["revision-id"]) ?? 0
