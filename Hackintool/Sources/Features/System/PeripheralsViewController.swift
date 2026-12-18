@@ -44,8 +44,9 @@ final class PeripheralsViewController: NSViewController, SectionContent {
 		DataColumn.hex("SubDevice", "Sub Device", width: 90, digits: 8) { $0.subDeviceID },
 		DataColumn.hex("Codec", "Codec", width: 90, digits: 8) { $0.codecID },
 		DataColumn.hex("Revision", "Revision", width: 80, digits: 6) { $0.codecRevisionID },
-		DataColumn("Name", "Name", width: 240) { "\($0.codecVendorName) \($0.codecName)" }
+		DataColumn("Name", "Name", width: 240) { $0.displayName }
 			.with(image: { $0.deviceID >> 16 == PCIVendor.intel ? Symbol.speaker.image() : Symbol.gpu.image() }),
+		DataColumn("Driver", "Driver", width: 150) { $0.driverName ?? "—" },
 		DataColumn("BundleID", "Kext", width: 220) { $0.bundleID ?? "" },
 	])
 

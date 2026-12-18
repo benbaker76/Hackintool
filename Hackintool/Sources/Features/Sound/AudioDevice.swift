@@ -44,6 +44,35 @@ struct AudioDevice {
 	var isAppleHDA: Bool { return deviceClass == "AppleHDADriver" }
 	var isVoodooHDA: Bool { return deviceClass == "VoodooHDADevice" }
 
+	/// The driver behind the bundle ID, when it can be told: AppleHDA restored by SimpleHDA has
+	/// Apple's own ID, so SimpleHDA's service on IOResources tells the two apart. nil when unknown.
+	var driverName: String? {
+		switch bundleID {
+		case "com.apple.driver.AppleHDA": return AudioDevice.isSimpleHDALoaded ? "SimpleHDA (AppleHDA)" : "AppleHDA"
+		case "com.apple.driver.AppleGFXHDA": return "AppleGFXHDA"
+		// SimpleHDA's generic mode (-shdavd) drives the codec with its built-in VoodooHDA.
+		case "cn.laobamac.SimpleHDA": return "SimpleHDA (VoodooHDA)"
+		case "com.chris1111.IOAudioHDA": return "IOAudioHDA"
+		default: return isVoodooHDA ? "VoodooHDA" : nil
+		}
+	}
+
+	private static let isSimpleHDALoaded: Bool = {
+		#if DEBUG
+		if SampleData.isEnabled { return false }
+		#endif
+		return IORegistryEntry.firstService(matching: "SimpleHDA") != nil
+	}()
+
+	/// "Realtek ALC887". IOAudioHDA has no IOHDACodecDevice to read the codec from, so fall back
+	/// to the name the driver gave the device.
+	var displayName: String {
+		if codecID == 0, let name = audioDeviceName, !name.isEmpty {
+			return name
+		}
+		return "\(codecVendorName) \(codecName)"
+	}
+
 	/// A device ID AppleALC needs spoofed to for this controller, from Intel/SpoofAudio.plist.
 	var spoofDeviceID: UInt32? {
 		return (BundledData.intelSpoofAudio[String(format: "%08X", deviceID)] as? NSNumber)?.uint32Value
