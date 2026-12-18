@@ -159,23 +159,70 @@ enum KextCatalog {
 		return number.count == 1 ? number + [0] : Array(number.prefix(2))
 	}
 
-	/// Reads the version from the project's project.pbxproj on GitHub (or SourceForge).
+	/// Reads the version from the project's project.pbxproj on GitHub (or SourceForge), or on
+	/// GitHub from the .xcconfig its build settings come from, or from <Name>/Info.plist for a
+	/// project built without Xcode.
 	private static func projectVersion(for entry: KextEntry) -> String? {
 		var candidates: [URL] = []
+		var base: String?
 		if let projectFileURL = entry.projectFileURL.flatMap(URL.init(string:)) {
 			candidates.append(projectFileURL.appendingPathComponent("project.pbxproj"))
 		} else if let (owner, repository) = entry.repository {
-			let base = "https://raw.githubusercontent.com/\(owner)/\(repository)/HEAD/"
+			base = "https://raw.githubusercontent.com/\(owner)/\(repository)/HEAD/"
 			candidates += [
-				URL(string: base + "\(entry.name).xcodeproj/project.pbxproj"),
-				URL(string: base + "\(entry.name)/\(entry.name).xcodeproj/project.pbxproj"),
-			].compactMap { $0 }
+				"\(entry.name).xcodeproj/project.pbxproj",
+				"\(entry.name)/\(entry.name).xcodeproj/project.pbxproj",
+			].compactMap { URL(string: base! + $0) }
 		} else if entry.projectURL.contains("sourceforge.net") {
 			candidates += [URL(string: "\(entry.projectURL)/code/HEAD/tree/\(entry.name)/\(entry.name).xcodeproj/project.pbxproj?format=raw")].compactMap { $0 }
 		}
+		var hasProject = false
 		for url in candidates {
-			if let data = try? Data(contentsOf: url), let version = version(fromProjectFile: data) {
+			guard let data = try? Data(contentsOf: url) else { continue }
+			hasProject = true
+			if let version = version(fromProjectFile: data) {
 				return version
+			}
+			// SimpleBCM sets MODULE_VERSION in Config/Kernel.xcconfig.
+			if let base = base {
+				for path in configurationFiles(inProjectFile: data) {
+					if let url = URL(string: base + path), let text = try? String(contentsOf: url, encoding: .utf8),
+					   let version = version(fromConfigurationFile: text) {
+						return version
+					}
+				}
+			}
+		}
+		// IOAudioHDA is built by a script and keeps its version in Info.plist. A project's Info.plist
+		// is left alone: NativeDisplayBrightness's says 1.0 for release 0.0.5.
+		if let base = base, !hasProject {
+			for path in ["\(entry.name)/Info.plist", "Info.plist"] {
+				guard let url = URL(string: base + path), let data = try? Data(contentsOf: url),
+				      let plist = try? PropertyListSerialization.propertyList(from: data, options: [], format: nil) as? [String: Any],
+				      let version = plist["CFBundleShortVersionString"] as? String, !version.contains("$") else { continue }
+				return version
+			}
+		}
+		return nil
+	}
+
+	/// Repository paths of the .xcconfig files a project's build configurations are based on.
+	static func configurationFiles(inProjectFile data: Data) -> [String] {
+		guard let project = try? PropertyListSerialization.propertyList(from: data, options: [], format: nil) as? [String: Any],
+		      let objects = project["objects"] as? [String: [String: Any]] else { return [] }
+		let references = Set(objects.values.compactMap { $0["baseConfigurationReference"] as? String })
+		return references.compactMap { objects[$0]?["path"] as? String }.sorted()
+	}
+
+	/// CURRENT_PROJECT_VERSION or MODULE_VERSION from an .xcconfig's "KEY = value" lines.
+	static func version(fromConfigurationFile text: String) -> String? {
+		for key in ["CURRENT_PROJECT_VERSION", "MODULE_VERSION"] {
+			for line in text.split(separator: "\n") {
+				let setting = line.components(separatedBy: "//")[0]
+				let parts = setting.split(separator: "=", maxSplits: 1).map { $0.trimmingCharacters(in: .whitespaces) }
+				if parts.count == 2, parts[0] == key, !parts[1].isEmpty, !parts[1].contains("$") {
+					return parts[1]
+				}
 			}
 		}
 		return nil
@@ -184,16 +231,23 @@ enum KextCatalog {
 	static func version(fromProjectFile data: Data) -> String? {
 		guard let project = try? PropertyListSerialization.propertyList(from: data, options: [], format: nil) as? [String: Any],
 		      let objects = project["objects"] as? [String: [String: Any]] else { return nil }
-		let placeholders: Set<String> = ["$(MODULE_VERSION)", "$MODULE_VERSION", "$(CURRENT_PROJECT_VERSION)", "$CURRENT_PROJECT_VERSION"]
-		for object in objects.values {
-			guard let settings = object["buildSettings"] as? [String: Any] else { continue }
-			for key in ["CURRENT_PROJECT_VERSION", "MODULE_VERSION"] {
-				if let version = settings[key] as? String, !placeholders.contains(version) {
-					return version
-				}
+		// Configurations can disagree (USBInjectAll has CURRENT_PROJECT_VERSION 1, Xcode's default, and
+		// MODULE_VERSION 0.7.7 and 0.8.1 for different targets), and objects come in no particular
+		// order, so skip the default and take the most common value.
+		let settings = objects.values.compactMap { $0["buildSettings"] as? [String: Any] }
+		for key in ["CURRENT_PROJECT_VERSION", "MODULE_VERSION"] {
+			let versions = settings.compactMap { $0[key] as? String }.filter { !$0.isEmpty && $0 != "1" && !$0.contains("$") }
+			if let version = mostCommon(versions) {
+				return version
 			}
 		}
 		return nil
+	}
+
+	/// The most frequent string, ties going to the first in sorted order, so the answer is stable.
+	private static func mostCommon(_ values: [String]) -> String? {
+		let counts = Dictionary(values.map { ($0, 1) }, uniquingKeysWith: +)
+		return counts.keys.sorted().max { counts[$0]! < counts[$1]! }
 	}
 }
 
