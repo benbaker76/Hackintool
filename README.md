@@ -122,7 +122,7 @@ If you find Hackintool useful and want to support its development:
 - iMessageDebug (ElNono / mdmwii / flux84 / sugarface / pokenguyen)
 - macserial (vit9696 / [OpenCorePkg](https://github.com/acidanthera/OpenCorePkg/tree/master/Utilities/macserial))
 - Model data (everymac.com)
-- Translations: French (Matgen84), German (al6042), Korean (zisqo), Russian / Ukrainian (ctich), Chinese (daliansky, Bat.bat, penghubingzhou), Spanish (kaoskinkae)
+- Translations: French (Matgen84), German (al6042), Korean (zisqo), Russian / Ukrainian (ctich), Chinese (daliansky, Bat.bat, penghubingzhou), Spanish (kaoskinkae), Italian (Baio1977)
 - Sparkle framework by Andy Matuschak
 - Icon & UI updates by ultratiem
 - USB mapping approach from [USBMap](https://github.com/corpnewt/USBMap) (corpnewt)
