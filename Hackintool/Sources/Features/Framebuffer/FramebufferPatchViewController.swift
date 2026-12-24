@@ -32,10 +32,12 @@ final class FramebufferPatchViewController: NSViewController, SectionContent {
 	]
 
 	private static let advancedOptions: [Option] = [
+		Option(title: "Disable eGPU", identifier: "DisableeGPU", setting: \.disableeGPU, affectsPatches: false),
 		Option(title: "Disable IGPU", identifier: "DisableIGPU", setting: \.disableIGPU, affectsPatches: false),
 		Option(title: "Switch to eGPU", identifier: "SwitchToEGPU", setting: \.switchToEGPU, affectsPatches: false),
 		Option(title: "Enable HDMI 2.0", identifier: "EnableHDMI20", setting: \.enableHDMI20, affectsPatches: false),
 		Option(title: "DP → HDMI", identifier: "DPtoHDMI", setting: \.dpToHDMI, affectsPatches: true),
+		Option(title: "Use Intel HDMI", identifier: "UseIntelHDMI", setting: \.useIntelHDMI, affectsPatches: false),
 		Option(title: "GFX Y-Tile Fix", identifier: "GfxYTileFix", setting: \.gfxYTileFix, affectsPatches: false),
 		Option(title: "Hotplug Reboot Fix", identifier: "HotplugRebootFix", setting: \.hotplugRebootFix, affectsPatches: true),
 		Option(title: "HDMI Infinite Loop Fix", identifier: "HDMIInfiniteLoopFix", setting: \.hdmiInfiniteLoopFix, affectsPatches: false),
@@ -381,10 +383,12 @@ final class SettingsProxy {
 	var patchAudioDevice: Bool { get { Settings.patchAudioDevice } set { Settings.patchAudioDevice = newValue } }
 	var patchPCIDevices: Bool { get { Settings.patchPCIDevices } set { Settings.patchPCIDevices = newValue } }
 	var patchEDID: Bool { get { Settings.patchEDID } set { Settings.patchEDID = newValue } }
+	var disableeGPU: Bool { get { Settings.disableeGPU } set { Settings.disableeGPU = newValue } }
 	var disableIGPU: Bool { get { Settings.disableIGPU } set { Settings.disableIGPU = newValue } }
 	var switchToEGPU: Bool { get { Settings.switchToEGPU } set { Settings.switchToEGPU = newValue } }
 	var enableHDMI20: Bool { get { Settings.enableHDMI20 } set { Settings.enableHDMI20 = newValue } }
 	var dpToHDMI: Bool { get { Settings.dpToHDMI } set { Settings.dpToHDMI = newValue } }
+	var useIntelHDMI: Bool { get { Settings.useIntelHDMI } set { Settings.useIntelHDMI = newValue } }
 	var gfxYTileFix: Bool { get { Settings.gfxYTileFix } set { Settings.gfxYTileFix = newValue } }
 	var hotplugRebootFix: Bool { get { Settings.hotplugRebootFix } set { Settings.hotplugRebootFix = newValue } }
 	var hdmiInfiniteLoopFix: Bool { get { Settings.hdmiInfiniteLoopFix } set { Settings.hdmiInfiniteLoopFix = newValue } }

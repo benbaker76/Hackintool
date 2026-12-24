@@ -129,7 +129,7 @@ final class FramebufferViewController: TabbedViewController, NSMenuItemValidatio
 	@objc func applyAzulPatcher4600(_ sender: Any?) {
 		Settings.injectDeviceID = true
 		Settings.useAllDataMethod = true
-		Settings.switchToEGPU = true
+		Settings.disableeGPU = true
 		model.setGeneration(.haswell)
 		model.select(platformID: 0x0A26_0006)
 		model.injectedDeviceIndex = model.deviceIDs.firstIndex(of: 0x0412) ?? model.injectedDeviceIndex

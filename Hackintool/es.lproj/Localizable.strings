@@ -349,7 +349,7 @@
 "CNUnknownZeroFlags" = "CNUnknownZeroFlags";
 
 // Patch Options / Advanced ToolTips
-"TT_DVMTPreAlloc32MB" = "Ajusta la memoria preasignada de DVMT a 32 MB para que coincida con la configuración de la BIOS (stolen mem = 19 MB / fb mem = 9 MB).";
+"TT_DVMTPrealloc32MB" = "Ajusta la memoria preasignada de DVMT a 32 MB para que coincida con la configuración de la BIOS (stolen mem = 19 MB / fb mem = 9 MB).";
 "TT_VRAM2048MB" = "Establece la VRAM en 2048 MB. Puede corregir algunos fallos de imagen en pantallas 4K (memoria unificada = 2048 MB).";
 "TT_InjectFakeIGPU" = "Inyecta un dispositivo IGPU simulado.";
 "TT_DisableeGPU" = "Desactiva GPU externa (disable-external-gpu)";
