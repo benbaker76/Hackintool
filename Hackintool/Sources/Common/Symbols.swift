@@ -39,6 +39,7 @@ enum Symbol: String {
 	case terminal = "Terminal"
 	case web = "Web"
 	case network = "Network"
+	case eye = "Eye"
 	case bluetooth = "Bluetooth"
 	case wand = "Wand"
 	case heart = "Heart"
@@ -65,7 +66,8 @@ enum Symbol: String {
 	/// A template image for this symbol, labelled for VoiceOver.
 	func image(description: String? = nil, size: CGFloat = 16) -> NSImage {
 		// Copy so the size and label don't leak into the shared named image.
-		let image = (NSImage(named: "Symbol" + rawValue)?.copy() as? NSImage) ?? NSImage()
+		let baseImage = NSImage(named: "Symbol" + rawValue) ?? (rawValue == "Eye" ? NSImage(systemSymbolName: "eye", accessibilityDescription: description) : nil)
+		let image = (baseImage?.copy() as? NSImage) ?? NSImage()
 		image.size = NSSize(width: size, height: size)
 		image.isTemplate = true
 		image.accessibilityDescription = description

@@ -62,10 +62,12 @@ enum Settings {
 	@Default("PatchAudioDevice", true) static var patchAudioDevice: Bool
 	@Default("PatchPCIDevices", false) static var patchPCIDevices: Bool
 	@Default("PatchEDID", false) static var patchEDID: Bool
-	@Default("DVMTPrealloc32MB", false) static var dvmtPrealloc32MB: Bool
+	@Default("DVMTPrealloc32MB", true) static var dvmtPrealloc32MB: Bool
+	@Default("DVMTSize", 0) static var dvmtSize: Int
 	@Default("VRAM2048MB", false) static var vram2048MB: Bool
 	@Default("VRAMSize", 0) static var vramSize: Int
-	@Default("DisableeGPU", false) static var disableeGPU: Bool
+	@Default("DisableIGPU", false) static var disableIGPU: Bool
+	@Default("SwitchToEGPU", false) static var switchToEGPU: Bool
 	@Default("EnableHDMI20", false) static var enableHDMI20: Bool
 	@Default("BacklightRegistersFix", false) static var backlightRegistersFix: Bool
 	@Default("BacklightSmoother", false) static var backlightSmoother: Bool
@@ -73,7 +75,6 @@ enum Settings {
 	@Default("DisableAGDC", false) static var disableAGDC: Bool
 	@Default("ForceOnline", false) static var forceOnline: Bool
 	@Default("DPtoHDMI", false) static var dpToHDMI: Bool
-	@Default("UseIntelHDMI", true) static var useIntelHDMI: Bool
 	@Default("GfxYTileFix", false) static var gfxYTileFix: Bool
 	@Default("HotplugRebootFix", false) static var hotplugRebootFix: Bool
 	@Default("HDMIInfiniteLoopFix", false) static var hdmiInfiniteLoopFix: Bool

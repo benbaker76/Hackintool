@@ -105,7 +105,6 @@ enum FramebufferPatcher {
 				properties[device.devicePath] = existing.merging(device.basicProperties) { _, new in new }
 			}
 		}
-		injectHDAGfx(into: properties, context: context)
 		injectWLAN(into: properties, context: context)
 	}
 
@@ -123,7 +122,8 @@ enum FramebufferPatcher {
 		}
 		if Settings.gfxYTileFix { set("AAPL,GfxYTile", 1) }
 		if Settings.injectDeviceID, let deviceID = context.injectedDeviceID { set("device-id", deviceID) }
-		if Settings.disableeGPU { set("disable-external-gpu", 1) }
+		if Settings.disableIGPU { set("disable-gpu", 1) }
+		if Settings.switchToEGPU { set("switch-to-external-gpu", 1) }
 		if Settings.enableHDMI20 { set("enable-hdmi20", 1) }
 		if Settings.backlightRegistersFix { set("enable-backlight-registers-fix", 1) }
 		if Settings.backlightSmoother { set("enable-backlight-smoother", 1) }
@@ -244,21 +244,6 @@ enum FramebufferPatcher {
 	}
 
 	/// hda-gfx tells AppleHDA which GPU owns HDMI audio: Intel ("onboard-1") or a discrete GPU.
-	static func injectHDAGfx(into properties: NSMutableDictionary, context: PatchContext) {
-		let hasGFX0 = context.pciDevice(named: "GFX0") != nil
-		func assign(_ name: String, intel: String?, discrete: String?) {
-			guard let device = name == "IGPU" ? context.gpuDevice : context.pciDevice(named: name),
-			      let entry = properties[device.devicePath] as? NSMutableDictionary else { return }
-			if let value = Settings.useIntelHDMI ? intel : discrete {
-				entry["hda-gfx"] = value
-			}
-		}
-		assign("IGPU", intel: "onboard-1", discrete: hasGFX0 ? "onboard-2" : nil)
-		assign("HDEF", intel: "onboard-1", discrete: hasGFX0 ? "onboard-2" : nil)
-		assign("GFX0", intel: "onboard-2", discrete: "onboard-1")
-		assign("HDAU", intel: "onboard-2", discrete: "onboard-1")
-	}
-
 	/// Dell DW1820A (BCM4350) needs to be presented as an Apple AirPort card.
 	static func injectWLAN(into properties: NSMutableDictionary, context: PatchContext) {
 		guard let wlan = context.pciDevices.first(where: { $0.classCode == 0x28000 }),
@@ -420,8 +405,19 @@ enum FramebufferPatcher {
 
 		if modified.stolenMemory != nil {
 			if Settings.dvmtPrealloc32MB {
-				modified.stolenMemory = 0x130_0000       // 19 MB
-				modified.framebufferMemory = 0x90_0000   // 9 MB
+				switch Settings.dvmtSize {
+				case 1:
+					modified.stolenMemory = 0x01A0_0000      // 26 MB (64 MB BIOS / HiDPI / X1 Tablet)
+				case 2:
+					modified.stolenMemory = 0x0260_0000      // 38 MB (64 MB BIOS full)
+					modified.framebufferMemory = 0x0120_0000 // 18 MB
+				case 3:
+					modified.stolenMemory = 0x0390_0000      // 57 MB (128 MB BIOS / 4K)
+					modified.framebufferMemory = 0x0130_0000 // 19 MB
+				default:
+					modified.stolenMemory = 0x0130_0000      // 19 MB (32 MB BIOS)
+					modified.framebufferMemory = 0x0090_0000 // 9 MB
+				}
 			}
 			if Settings.vram2048MB {
 				let sizes: [UInt32] = [0x8000_0000, 0xC000_0000, 0xFFFF_FFFF]
@@ -560,7 +556,8 @@ enum FramebufferPatcher {
 	private static func applySettings(from properties: [String: Any]) {
 		func number(_ key: String) -> UInt32? { return IOValue.uint32(properties[key]) }
 		if number("device-id") != nil { Settings.injectDeviceID = true }
-		if let value = number("disable-external-gpu") { Settings.disableeGPU = value != 0 }
+		if let value = number("disable-gpu") { Settings.disableIGPU = value != 0 }
+		if let value = number("switch-to-external-gpu") { Settings.switchToEGPU = value != 0 }
 		if let value = number("enable-hdmi20") { Settings.enableHDMI20 = value != 0 }
 		if let value = number("enable-backlight-registers-fix") { Settings.backlightRegistersFix = value != 0 }
 		if let value = number("enable-backlight-smoother") { Settings.backlightSmoother = value != 0 }
