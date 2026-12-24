@@ -129,7 +129,7 @@ final class FramebufferViewController: TabbedViewController, NSMenuItemValidatio
 	@objc func applyAzulPatcher4600(_ sender: Any?) {
 		Settings.injectDeviceID = true
 		Settings.useAllDataMethod = true
-		Settings.disableeGPU = true
+		Settings.switchToEGPU = true
 		model.setGeneration(.haswell)
 		model.select(platformID: 0x0A26_0006)
 		model.injectedDeviceIndex = model.deviceIDs.firstIndex(of: 0x0412) ?? model.injectedDeviceIndex
@@ -259,18 +259,23 @@ final class FramebufferEditorViewController: NSViewController, SectionContent {
 	private lazy var connectors = DataTableViewController<ConnectorRow>(columns: [
 		DataColumn("Index", "Index", width: 50, sortKey: { .number(Double($0.index)) }, onEdit: { [weak self] row, text in
 			self?.editConnector(row) { $0.index = Int32(text) ?? $0.index }
-		}) { String($0.connector.index) },
+		}) { String($0.connector.index) }
+			.with(headerToolTip: toolTip("Index")).with(toolTip: { _ in toolTip("Index") }),
 		DataColumn("BusID", "Bus ID", width: 60, monospaced: true, onEdit: { [weak self] row, text in
 			self?.editConnector(row) { $0.busID = text.hexOrDecimalValue.map { UInt32(truncatingIfNeeded: $0) } ?? $0.busID }
-		}) { String(format: "0x%02X", $0.connector.busID) },
+		}) { String(format: "0x%02X", $0.connector.busID) }
+			.with(headerToolTip: toolTip("BusID")).with(toolTip: { _ in toolTip("BusID") }),
 		DataColumn("Pipe", "Pipe", width: 50, onEdit: { [weak self] row, text in
 			self?.editConnector(row) { $0.pipe = UInt32(text) ?? $0.pipe }
-		}) { String($0.connector.pipe) },
+		}) { String($0.connector.pipe) }
+			.with(headerToolTip: toolTip("Pipe")).with(toolTip: { _ in toolTip("Pipe") }),
 		DataColumn("Type", "Type", width: 120) { $0.connector.typeName }
-			.with(customView: { [unowned self] row in self.typePopUp(for: row) }),
+			.with(customView: { [unowned self] row in self.typePopUp(for: row) })
+			.with(headerToolTip: toolTip("Type")).with(toolTip: { _ in toolTip("Type") }),
 		DataColumn("Flags", "Flags", width: 100, monospaced: true, onEdit: { [weak self] row, text in
 			self?.editConnector(row) { $0.flags = UInt32(text.replacingOccurrences(of: "0x", with: "", options: .caseInsensitive), radix: 16) ?? $0.flags }
-		}) { String(format: "0x%08X", $0.connector.flags) },
+		}) { String(format: "0x%08X", $0.connector.flags) }
+			.with(headerToolTip: toolTip("Flags")).with(toolTip: { _ in toolTip("Flags") }),
 	])
 	private let connectorFlags = FlagChecklist(names: connectorFlagNames)
 	private var selectedConnector = 0
@@ -318,6 +323,7 @@ final class FramebufferEditorViewController: NSViewController, SectionContent {
 			ControlBar.label("Platform ID"), platformPopUp,
 		], trailing: [
 			sourcePopUp,
+			ControlBar.iconButton(.eye, toolTip: "Read current IGPU properties", target: self, action: #selector(readCurrentIGPU(_:))),
 			ControlBar.button("Reset", symbol: .refresh, target: self, action: #selector(reset(_:))),
 		])
 
@@ -448,6 +454,19 @@ final class FramebufferEditorViewController: NSViewController, SectionContent {
 		}
 		selectedConnector = to
 		update()
+	}
+
+	@objc private func readCurrentIGPU(_ sender: Any?) {
+		guard let igpu = Machine.igpuEntry() else {
+			Alerts.show("Read Current IGPU", "No active Intel IGPU found in IORegistry.")
+			return
+		}
+		let properties = igpu.properties
+		guard !properties.isEmpty else {
+			Alerts.show("Read Current IGPU", "No IGPU properties found in IORegistry.")
+			return
+		}
+		model.apply(properties: properties)
 	}
 
 	@objc private func moveConnectorUp(_ sender: Any?) { moveConnector(by: -1) }

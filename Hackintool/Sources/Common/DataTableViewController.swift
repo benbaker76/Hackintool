@@ -38,6 +38,8 @@ struct DataColumn<Row> {
 	var image: ((Row) -> NSImage?)?
 	/// A custom cell (a level indicator, a button...) instead of text. The text is still used for sorting, search and copying.
 	var customView: ((Row) -> NSView)?
+	var toolTip: ((Row) -> String?)?
+	var headerToolTip: String?
 
 	/// - Parameter title: an English column title, localized for display.
 	init(_ identifier: String, _ title: String, width: CGFloat = 120, monospaced: Bool = false,
@@ -105,6 +107,7 @@ class DataTableViewController<Row>: NSViewController, NSTableViewDataSource, NST
 			tableColumn.width = column.width
 			tableColumn.minWidth = column.minWidth
 			tableColumn.headerCell.alignment = column.alignment
+			tableColumn.headerToolTip = column.headerToolTip
 			tableColumn.sortDescriptorPrototype = NSSortDescriptor(key: column.identifier, ascending: true)
 			tableView.addTableColumn(tableColumn)
 		}
@@ -201,7 +204,9 @@ class DataTableViewController<Row>: NSViewController, NSTableViewDataSource, NST
 		guard let tableColumn = tableColumn,
 		      let column = columns.first(where: { $0.identifier == tableColumn.identifier.rawValue }) else { return nil }
 		if let customView = column.customView {
-			return customView(displayedRows[row])
+			let view = customView(displayedRows[row])
+			if let tip = column.toolTip?(displayedRows[row]) { view.toolTip = tip }
+			return view
 		}
 		let cell = column.image != nil
 			? ImageTextCell.make(in: tableView, identifier: tableColumn.identifier)
@@ -216,7 +221,7 @@ class DataTableViewController<Row>: NSViewController, NSTableViewDataSource, NST
 		cell.textField?.font = column.monospaced
 			? .monospacedDigitSystemFont(ofSize: NSFont.systemFontSize, weight: .regular)
 			: .systemFont(ofSize: NSFont.systemFontSize)
-		cell.toolTip = value
+		cell.toolTip = column.toolTip?(displayedRows[row]) ?? value
 		if let textField = cell.textField {
 			textField.isEditable = column.onEdit != nil
 			textField.target = column.onEdit != nil ? self : nil
@@ -296,6 +301,20 @@ extension DataColumn {
 	func with(customView: @escaping (Row) -> NSView) -> DataColumn {
 		var column = self
 		column.customView = customView
+		return column
+	}
+}
+
+extension DataColumn {
+	func with(toolTip: @escaping (Row) -> String?) -> DataColumn {
+		var column = self
+		column.toolTip = toolTip
+		return column
+	}
+
+	func with(headerToolTip: String?) -> DataColumn {
+		var column = self
+		column.headerToolTip = headerToolTip
 		return column
 	}
 }

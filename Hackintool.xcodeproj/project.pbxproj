@@ -58,6 +58,7 @@
 /* Begin PBXFileReference section */
 		46305E642E9C255300D95EAF /* es */ = {isa = PBXFileReference; lastKnownFileType = text.rtf; name = es; path = es.lproj/Credits.rtf; sourceTree = "<group>"; };
 		46305E652E9C255300D95EAF /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
+		4C37A5E630DDA5520063F901 /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/Localizable.strings; sourceTree = "<group>"; };
 		9F601B9D2DC093F800DA2FED /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		DD4F6A3B2ABA379300E9FA56 /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "pt-BR.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		E228024521046E9C00C0FDC6 /* IOKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IOKit.framework; path = System/Library/Frameworks/IOKit.framework; sourceTree = SDKROOT; };
@@ -353,6 +354,7 @@
 				"pt-BR",
 				"zh-Hant",
 				es,
+				it,
 			);
 			mainGroup = E24936EF169D1B2B00384895;
 			productRefGroup = E24936FB169D1B2B00384895 /* Products */;
@@ -447,6 +449,7 @@
 				DD4F6A3B2ABA379300E9FA56 /* pt-BR */,
 				9F601B9D2DC093F800DA2FED /* zh-Hant */,
 				46305E652E9C255300D95EAF /* es */,
+				4C37A5E630DDA5520063F901 /* it */,
 			);
 			name = Localizable.strings;
 			sourceTree = "<group>";

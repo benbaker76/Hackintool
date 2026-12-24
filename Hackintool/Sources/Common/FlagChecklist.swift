@@ -22,8 +22,8 @@ final class FlagChecklist: NSViewController {
 	private lazy var table = DataTableViewController<Row>(columns: [
 		DataColumn("On", "", width: 24) { $0.isOn ? "1" : "0" }
 			.with(customView: { [unowned self] row in self.checkbox(for: row) }),
-		DataColumn("Name", "Name", width: 260) { $0.name },
-		DataColumn("Bit", "Value", width: 90, monospaced: true, sortKey: { .number(Double($0.bit)) }) { String(format: "0x%X", 1 << $0.bit) },
+		DataColumn("Name", "Name", width: 260) { $0.name }.with(toolTip: { toolTip($0.name) }),
+		DataColumn("Bit", "Value", width: 90, monospaced: true, sortKey: { .number(Double($0.bit)) }) { String(format: "0x%X", 1 << $0.bit) }.with(toolTip: { toolTip($0.name) }),
 	])
 
 	init(names: [String]) {

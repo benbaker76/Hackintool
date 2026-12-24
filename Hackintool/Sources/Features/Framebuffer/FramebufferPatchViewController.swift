@@ -32,18 +32,22 @@ final class FramebufferPatchViewController: NSViewController, SectionContent {
 	]
 
 	private static let advancedOptions: [Option] = [
-		Option(title: "DVMT Pre-alloc 32 MB", identifier: "DVMTPrealloc32MB", setting: \.dvmtPrealloc32MB, affectsPatches: true),
-		Option(title: "VRAM 2048 MB", identifier: "VRAM2048MB", setting: \.vram2048MB, affectsPatches: true),
-		Option(title: "Disable eGPU", identifier: "DisableeGPU", setting: \.disableeGPU, affectsPatches: false),
+		Option(title: "Disable IGPU", identifier: "DisableIGPU", setting: \.disableIGPU, affectsPatches: false),
+		Option(title: "Switch to eGPU", identifier: "SwitchToEGPU", setting: \.switchToEGPU, affectsPatches: false),
 		Option(title: "Enable HDMI 2.0", identifier: "EnableHDMI20", setting: \.enableHDMI20, affectsPatches: false),
 		Option(title: "DP → HDMI", identifier: "DPtoHDMI", setting: \.dpToHDMI, affectsPatches: true),
-		Option(title: "Use Intel HDMI", identifier: "UseIntelHDMI", setting: \.useIntelHDMI, affectsPatches: false),
 		Option(title: "GFX Y-Tile Fix", identifier: "GfxYTileFix", setting: \.gfxYTileFix, affectsPatches: false),
 		Option(title: "Hotplug Reboot Fix", identifier: "HotplugRebootFix", setting: \.hotplugRebootFix, affectsPatches: true),
 		Option(title: "HDMI Infinite Loop Fix", identifier: "HDMIInfiniteLoopFix", setting: \.hdmiInfiniteLoopFix, affectsPatches: false),
 		Option(title: "Spoof Audio Device ID", identifier: "SpoofAudioDeviceID", setting: \.spoofAudioDeviceID, affectsPatches: false),
 		Option(title: "Inject Fake IGPU", identifier: "InjectFakeIGPU", setting: \.injectFakeIGPU, affectsPatches: false),
 		Option(title: "USB Port Limit Patch", identifier: "USBPortLimit", setting: \.usbPortLimit, affectsPatches: false),
+
+		Option(title: "Backlight Registers Fix", identifier: "BacklightRegistersFix", setting: \.backlightRegistersFix, affectsPatches: false),
+		Option(title: "Backlight Smoother", identifier: "BacklightSmoother", setting: \.backlightSmoother, affectsPatches: false),
+		Option(title: "Backlight Registers Alt Fix", identifier: "BacklightRegistersAltFix", setting: \.backlightRegistersAltFix, affectsPatches: false),
+		Option(title: "Disable AGDC", identifier: "DisableAGDC", setting: \.disableAGDC, affectsPatches: false),
+		Option(title: "Force Online", identifier: "ForceOnline", setting: \.forceOnline, affectsPatches: false),
 	]
 
 	private enum Method: Int, CaseIterable {
@@ -83,6 +87,10 @@ final class FramebufferPatchViewController: NSViewController, SectionContent {
 	private lazy var portLimitPopUp = ControlBar.popUp(["1", "2", "3"], target: self, action: #selector(portLimitChanged(_:)))
 	private lazy var deviceIDCheckbox = Form.checkbox("Inject Device ID", identifier: "InjectDeviceID", target: self, action: #selector(deviceIDChanged(_:)))
 	private lazy var deviceIDPopUp = ControlBar.popUp([], target: self, action: #selector(deviceIDChanged(_:)))
+	private lazy var dvmtCheckbox = Form.checkbox("DVMT Pre-alloc", identifier: "DVMTPrealloc32MB", target: self, action: #selector(dvmtChanged(_:)))
+	private lazy var dvmtPopUp = ControlBar.popUp(["32 MB (19/9 MB)", "64 MB (26 MB)", "64 MB (38/18 MB)", "128 MB (57/19 MB)"], target: self, action: #selector(dvmtChanged(_:)))
+	private lazy var vramCheckbox = Form.checkbox("VRAM", identifier: "VRAM2048MB", target: self, action: #selector(vramChanged(_:)))
+	private lazy var vramPopUp = ControlBar.popUp(["2048 MB", "3072 MB", "4096 MB"], target: self, action: #selector(vramChanged(_:)))
 	private lazy var lspconCheckbox = Form.checkbox("Enable Driver", identifier: "LSPCON_Enable", target: self, action: #selector(lspconChanged(_:)))
 	private lazy var lspconAutoDetectCheckbox = Form.checkbox("Auto Detect", identifier: "LSPCON_AutoDetect", target: self, action: #selector(lspconChanged(_:)))
 	private lazy var lspconConnectorCheckbox = Form.checkbox("Connector", identifier: "LSPCON_Connector", target: self, action: #selector(lspconChanged(_:)))
@@ -125,7 +133,7 @@ final class FramebufferPatchViewController: NSViewController, SectionContent {
 			stack.spacing = 8
 			return stack
 		}
-		for popUp in [dpcdPopUp, portLimitPopUp, deviceIDPopUp, lspconConnectorPopUp, lspconModePopUp] {
+		for popUp in [dpcdPopUp, portLimitPopUp, deviceIDPopUp, dvmtPopUp, vramPopUp, lspconConnectorPopUp, lspconModePopUp] {
 			popUp.controlSize = .small
 			popUp.font = .systemFont(ofSize: NSFont.smallSystemFontSize)
 		}
@@ -135,6 +143,7 @@ final class FramebufferPatchViewController: NSViewController, SectionContent {
 		let advancedStack = NSStackView(views: [
 			advancedGrid,
 			row([dpcdCheckbox, dpcdPopUp, portLimitCheckbox, portLimitPopUp, deviceIDCheckbox, deviceIDPopUp]),
+			row([dvmtCheckbox, dvmtPopUp, vramCheckbox, vramPopUp]),
 		])
 		advancedStack.orientation = .vertical
 		advancedStack.alignment = .leading
@@ -200,6 +209,10 @@ final class FramebufferPatchViewController: NSViewController, SectionContent {
 		portLimitCheckbox.state = Settings.fbPortLimit ? .on : .off
 		portLimitPopUp.selectItem(at: Settings.fbPortCount.clamped(to: 1...3) - 1)
 		deviceIDCheckbox.state = Settings.injectDeviceID ? .on : .off
+		dvmtCheckbox.state = Settings.dvmtPrealloc32MB ? .on : .off
+		dvmtPopUp.selectItem(at: Settings.dvmtSize.clamped(to: 0...3))
+		vramCheckbox.state = Settings.vram2048MB ? .on : .off
+		vramPopUp.selectItem(at: Settings.vramSize.clamped(to: 0...2))
 		lspconCheckbox.state = Settings.lspconEnable ? .on : .off
 		lspconAutoDetectCheckbox.state = Settings.lspconAutoDetect ? .on : .off
 		lspconConnectorCheckbox.state = Settings.lspconConnector ? .on : .off
@@ -209,6 +222,8 @@ final class FramebufferPatchViewController: NSViewController, SectionContent {
 		dpcdPopUp.isEnabled = Settings.dpcdMaxLinkRateFix
 		portLimitPopUp.isEnabled = Settings.fbPortLimit
 		deviceIDPopUp.isEnabled = Settings.injectDeviceID
+		dvmtPopUp.isEnabled = Settings.dvmtPrealloc32MB
+		vramPopUp.isEnabled = Settings.vram2048MB
 		let lspconOn = Settings.lspconEnable
 		[lspconAutoDetectCheckbox, lspconConnectorCheckbox, lspconModeCheckbox].forEach { $0.isEnabled = lspconOn }
 		lspconConnectorPopUp.isEnabled = lspconOn && Settings.lspconConnector
@@ -258,6 +273,20 @@ final class FramebufferPatchViewController: NSViewController, SectionContent {
 	@objc private func portLimitChanged(_ sender: Any?) {
 		Settings.fbPortLimit = portLimitCheckbox.state == .on
 		Settings.fbPortCount = max(portLimitPopUp.indexOfSelectedItem, 0) + 1
+		updateControls()
+		model.settingsChanged()
+	}
+
+	@objc private func dvmtChanged(_ sender: Any?) {
+		Settings.dvmtPrealloc32MB = dvmtCheckbox.state == .on
+		Settings.dvmtSize = max(dvmtPopUp.indexOfSelectedItem, 0)
+		updateControls()
+		model.settingsChanged()
+	}
+
+	@objc private func vramChanged(_ sender: Any?) {
+		Settings.vram2048MB = vramCheckbox.state == .on
+		Settings.vramSize = max(vramPopUp.indexOfSelectedItem, 0)
 		updateControls()
 		model.settingsChanged()
 	}
@@ -352,16 +381,20 @@ final class SettingsProxy {
 	var patchAudioDevice: Bool { get { Settings.patchAudioDevice } set { Settings.patchAudioDevice = newValue } }
 	var patchPCIDevices: Bool { get { Settings.patchPCIDevices } set { Settings.patchPCIDevices = newValue } }
 	var patchEDID: Bool { get { Settings.patchEDID } set { Settings.patchEDID = newValue } }
-	var dvmtPrealloc32MB: Bool { get { Settings.dvmtPrealloc32MB } set { Settings.dvmtPrealloc32MB = newValue } }
-	var vram2048MB: Bool { get { Settings.vram2048MB } set { Settings.vram2048MB = newValue } }
-	var disableeGPU: Bool { get { Settings.disableeGPU } set { Settings.disableeGPU = newValue } }
+	var disableIGPU: Bool { get { Settings.disableIGPU } set { Settings.disableIGPU = newValue } }
+	var switchToEGPU: Bool { get { Settings.switchToEGPU } set { Settings.switchToEGPU = newValue } }
 	var enableHDMI20: Bool { get { Settings.enableHDMI20 } set { Settings.enableHDMI20 = newValue } }
 	var dpToHDMI: Bool { get { Settings.dpToHDMI } set { Settings.dpToHDMI = newValue } }
-	var useIntelHDMI: Bool { get { Settings.useIntelHDMI } set { Settings.useIntelHDMI = newValue } }
 	var gfxYTileFix: Bool { get { Settings.gfxYTileFix } set { Settings.gfxYTileFix = newValue } }
 	var hotplugRebootFix: Bool { get { Settings.hotplugRebootFix } set { Settings.hotplugRebootFix = newValue } }
 	var hdmiInfiniteLoopFix: Bool { get { Settings.hdmiInfiniteLoopFix } set { Settings.hdmiInfiniteLoopFix = newValue } }
 	var spoofAudioDeviceID: Bool { get { Settings.spoofAudioDeviceID } set { Settings.spoofAudioDeviceID = newValue } }
 	var injectFakeIGPU: Bool { get { Settings.injectFakeIGPU } set { Settings.injectFakeIGPU = newValue } }
 	var usbPortLimit: Bool { get { Settings.usbPortLimit } set { Settings.usbPortLimit = newValue } }
+
+	var backlightRegistersFix: Bool { get { Settings.backlightRegistersFix } set { Settings.backlightRegistersFix = newValue } }
+	var backlightSmoother: Bool { get { Settings.backlightSmoother } set { Settings.backlightSmoother = newValue } }
+	var backlightRegistersAltFix: Bool { get { Settings.backlightRegistersAltFix } set { Settings.backlightRegistersAltFix = newValue } }
+	var disableAGDC: Bool { get { Settings.disableAGDC } set { Settings.disableAGDC = newValue } }
+	var forceOnline: Bool { get { Settings.forceOnline } set { Settings.forceOnline = newValue } }
 }
