@@ -125,6 +125,11 @@ enum FramebufferPatcher {
 		if Settings.injectDeviceID, let deviceID = context.injectedDeviceID { set("device-id", deviceID) }
 		if Settings.disableeGPU { set("disable-external-gpu", 1) }
 		if Settings.enableHDMI20 { set("enable-hdmi20", 1) }
+		if Settings.backlightRegistersFix { set("enable-backlight-registers-fix", 1) }
+		if Settings.backlightSmoother { set("enable-backlight-smoother", 1) }
+		if Settings.backlightRegistersAltFix { set("enable-backlight-registers-alternative-fix", 1) }
+		if Settings.disableAGDC { set("disable-agdc", 1) }
+		if Settings.forceOnline { set("force-online", 1) }
 		if Settings.hdmiInfiniteLoopFix { set("enable-hdmi-dividers-fix", 1) }
 		if Settings.dpcdMaxLinkRateFix {
 			let rates: [UInt32] = [0x06, 0x0A, 0x14, 0x1E]
@@ -419,7 +424,8 @@ enum FramebufferPatcher {
 				modified.framebufferMemory = 0x90_0000   // 9 MB
 			}
 			if Settings.vram2048MB {
-				modified.unifiedMemory = 0x8000_0000     // 2048 MB
+				let sizes: [UInt32] = [0x8000_0000, 0xC000_0000, 0xFFFF_FFFF]
+				modified.unifiedMemory = sizes[min(max(Settings.vramSize, 0), sizes.count - 1)]
 			}
 		}
 		if Settings.fbPortLimit {
@@ -556,6 +562,11 @@ enum FramebufferPatcher {
 		if number("device-id") != nil { Settings.injectDeviceID = true }
 		if let value = number("disable-external-gpu") { Settings.disableeGPU = value != 0 }
 		if let value = number("enable-hdmi20") { Settings.enableHDMI20 = value != 0 }
+		if let value = number("enable-backlight-registers-fix") { Settings.backlightRegistersFix = value != 0 }
+		if let value = number("enable-backlight-smoother") { Settings.backlightSmoother = value != 0 }
+		if let value = number("enable-backlight-registers-alternative-fix") { Settings.backlightRegistersAltFix = value != 0 }
+		if let value = number("disable-agdc") { Settings.disableAGDC = value != 0 }
+		if let value = number("force-online") { Settings.forceOnline = value != 0 }
 		if let value = number("AAPL,GfxYTile") { Settings.gfxYTileFix = value != 0 }
 		if let value = number("enable-hdmi-dividers-fix") { Settings.hdmiInfiniteLoopFix = value != 0 }
 		if let value = number("enable-lspcon-support") { Settings.lspconEnable = value != 0 }

@@ -64,8 +64,14 @@ enum Settings {
 	@Default("PatchEDID", false) static var patchEDID: Bool
 	@Default("DVMTPrealloc32MB", false) static var dvmtPrealloc32MB: Bool
 	@Default("VRAM2048MB", false) static var vram2048MB: Bool
+	@Default("VRAMSize", 0) static var vramSize: Int
 	@Default("DisableeGPU", false) static var disableeGPU: Bool
 	@Default("EnableHDMI20", false) static var enableHDMI20: Bool
+	@Default("BacklightRegistersFix", false) static var backlightRegistersFix: Bool
+	@Default("BacklightSmoother", false) static var backlightSmoother: Bool
+	@Default("BacklightRegistersAltFix", false) static var backlightRegistersAltFix: Bool
+	@Default("DisableAGDC", false) static var disableAGDC: Bool
+	@Default("ForceOnline", false) static var forceOnline: Bool
 	@Default("DPtoHDMI", false) static var dpToHDMI: Bool
 	@Default("UseIntelHDMI", true) static var useIntelHDMI: Bool
 	@Default("GfxYTileFix", false) static var gfxYTileFix: Bool
