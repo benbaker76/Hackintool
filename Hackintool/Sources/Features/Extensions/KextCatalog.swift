@@ -63,7 +63,25 @@ enum KextCatalog {
 		return array.map(KextEntry.init(dictionary:))
 			.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
 			.map { entry in
-				entry.installedVersion = loaded[(entry.bundleID ?? entry.name).lowercased()]
+				let key = (entry.bundleID ?? entry.name).lowercased()
+				if let ver = loaded[key] {
+					let isFork = entry.name.contains("(Fork)")
+					switch key {
+					case "airportitlwm", "itlwm":
+						let isModern = VersionNumber.isNewer(ver, than: "2.3.9")
+						if isFork == isModern { entry.installedVersion = ver }
+					case "intelbluetoothfirmware":
+						let isModern = VersionNumber.isNewer(ver, than: "2.5.1")
+						if isFork == isModern { entry.installedVersion = ver }
+					case "intelbtpatcher":
+						let isModern = VersionNumber.isNewer(ver, than: "2.5.1")
+						if (entry.name == "IntelBTPatcher (Bluetooth Fork)" && isModern) || (entry.name == "IntelBTPatcher" && !isModern) {
+							entry.installedVersion = ver
+						}
+					default:
+						entry.installedVersion = ver
+					}
+				}
 				#if DEBUG
 				if SampleData.isEnabled, entry.installedVersion != nil {
 					entry.downloadVersion = SampleData.latestKextVersions[entry.name.lowercased()] ?? entry.installedVersion

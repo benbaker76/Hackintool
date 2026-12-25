@@ -84,7 +84,11 @@ final class PowerViewController: NSViewController, SectionContent {
 		let footer = ControlBar.make([
 			ControlBar.label("Settings marked OK or Should be 0 affect sleep on a Hackintosh."),
 		], trailing: [
-			ControlBar.button("Fix Sleep Image", symbol: .wand, target: self, action: #selector(fixSleepImage(_:))),
+			{
+				let btn = ControlBar.button("Fix Sleep Image", symbol: .wand, target: self, action: #selector(fixSleepImage(_:)))
+				btn.toolTip = L("Disables hibernation (hibernatemode=0) and proximity wake (proximitywake=0), then replaces sleepimage with a locked empty file so macOS cannot recreate it.")
+				return btn
+			}(),
 		])
 		view = ControlBar.stack(header: nil, content: table.view, footer: footer)
 	}

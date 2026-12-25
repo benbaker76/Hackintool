@@ -79,6 +79,7 @@ final class BootloaderSectionViewController: TabbedViewController {
 		super.init(identifier: "Bootloader", pages: [
 			Page(title: L("Bootloader"), viewController: BootloaderViewController()),
 			Page(title: L("AMD Vanilla"), viewController: AMDVanillaViewController()),
+			Page(title: L("ACPI Unique Rename"), toolTip: L("Computes the shortest unique AML byte sequence (Find/Replace) to rename a specific ACPI Device, Method, or Name without affecting other occurrences in the DSDT."), viewController: ACPIRenameViewController()),
 		])
 	}
 

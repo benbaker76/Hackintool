@@ -4,195 +4,13 @@
 <array>
 	<dict>
 		<key>Description</key>
-		<string>Lilu plugin providing Sidecar and other functions</string>
+		<string>Implements an Advanced Configuration and Power Interface (ACPI) based battery manager kernel extension (kext/driver) for non-Apple laptops running OS X</string>
 		<key>Name</key>
-		<string>FeatureUnlock</string>
+		<string>ACPIBatteryManager</string>
 		<key>ProjectUrl</key>
-		<string>https://github.com/acidanthera/FeatureUnlock</string>
+		<string>https://github.com/RehabMan/OS-X-ACPI-Battery-Driver</string>
 		<key>Type</key>
-		<string>Lilu</string>
-	</dict>
-	<dict>
-		<key>Description</key>
-		<string>Another problem for OS X running on non-Apple hardware (virtual or otherwise) is the AppleIntelCPUPowerManagement kernel extension which tends to either panic the machine or spew endless debug messages to the console regarding the HPET and its relationship to the CPU</string>
-		<key>Name</key>
-		<string>NullCPUPowerManagement</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/corpnewt/NullCPUPowerManagement</string>
-		<key>Type</key>
-		<string>Kext</string>
-	</dict>
-	<dict>
-		<key>Description</key>
-		<string>A macOS driver for Realtek RTL8125 2.5GBit Ethernet Controllers</string>
-		<key>Name</key>
-		<string>LucyRTL8125Ethernet</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/Mieze/LucyRTL8125Ethernet</string>
-		<key>Type</key>
-		<string>Kext</string>
-	</dict>
-	<dict>
-		<key>Description</key>
-		<string>Driver for emulation SMC device with hardware sensors support</string>
-		<key>Name</key>
-		<string>FakeSMC3_with_plugins</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/CloverHackyColor/FakeSMC3_with_plugins</string>
-		<key>Type</key>
-		<string>Kext</string>
-	</dict>
-	<dict>
-		<key>Description</key>
-		<string>Patching SmallTree to support I211-AT controllers</string>
-		<key>Name</key>
-		<string>SmallTree-I211-AT-patch</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/khronokernel/SmallTree-I211-AT-patch</string>
-		<key>Type</key>
-		<string>Kext</string>
-	</dict>
-	<dict>
-		<key>Description</key>
-		<string>Lilu Kernel extension for blocking unwanted processes causing compatibility issues on different hardware and unlocking the support for certain features restricted to other hardware.</string>
-		<key>Name</key>
-		<string>RestrictEvents</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/acidanthera/RestrictEvents</string>
-		<key>Type</key>
-		<string>Lilu</string>
-	</dict>
-	<dict>
-		<key>Description</key>
-		<string>Lilu plugin for disabling the "The disk you inserted was not readable by this computer" message at boot on 10.9 or later; useful if you have other disks with filesystems unknown to macOS</string>
-		<key>Name</key>
-		<string>DiskArbitrationFixup</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/Goldfish64/DiskArbitrationFixup</string>
-		<key>Type</key>
-		<string>Lilu</string>
-	</dict>
-	<dict>
-		<key>Description</key>
-		<string>An open-source kernel extension providing a way to emulate some offsets in CMOS (RTC) memory; it can help you to avoid some conflicts between osx AppleRTC and firmware/BIOS of your PC</string>
-		<key>Name</key>
-		<string>RTCMemoryFixup</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/acidanthera/RTCMemoryFixup</string>
-		<key>Type</key>
-		<string>Lilu</string>
-	</dict>
-	<dict>
-		<key>Description</key>
-		<string>An open-source kernel extension bringing a platform for arbitrary kext, library and program patching throughout the system for macOS</string>
-		<key>Name</key>
-		<string>Lilu</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/acidanthera/Lilu</string>
-		<key>Type</key>
-		<string>Lilu</string>
-	</dict>
-	<dict>
-		<key>Description</key>
-		<string>Advanced Apple SMC emulator in the kernel; requires Lilu for full functionality</string>
-		<key>Name</key>
-		<string>VirtualSMC</string>
-		<key>PreBuildBash</key>
-		<string>$(OUTPUT_PATH)/VirtualSmcPkg/macbuild.tool</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/acidanthera/VirtualSMC</string>
-		<key>Type</key>
-		<string>Lilu</string>
-	</dict>
-	<dict>
-		<key>Description</key>
-		<string>Lilu plugin providing patches to select GPUs on macOS; requires Lilu 1.2.5 or newer</string>
-		<key>Name</key>
-		<string>WhateverGreen</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/acidanthera/WhateverGreen</string>
-		<key>Type</key>
-		<string>Lilu</string>
-	</dict>
-	<dict>
-		<key>Description</key>
-		<string>An open-source kernel extension enabling native macOS HD audio for non-officially supported codecs without any file-system modifications</string>
-		<key>Name</key>
-		<string>AppleALC</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/acidanthera/AppleALC</string>
-		<key>Type</key>
-		<string>Lilu</string>
-	</dict>
-	<dict>
-		<key>Description</key>
-		<string>An open-source kernel extension providing patches for IOBluetoothFamily</string>
-		<key>Name</key>
-		<string>BT4LEContinuityFixup</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/acidanthera/BT4LEContinuityFixup</string>
-		<key>Type</key>
-		<string>Lilu</string>
-	</dict>
-	<dict>
-		<key>Description</key>
-		<string>Lilu plugin for disabling Touch ID support; recommended to use only with Apple laptop SMBIOS</string>
-		<key>Name</key>
-		<string>NoTouchID</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/al3xtjames/NoTouchID</string>
-		<key>Type</key>
-		<string>Lilu</string>
-	</dict>
-	<dict>
-		<key>Description</key>
-		<string>A Lilu plugin for dynamic power management data injection</string>
-		<key>Name</key>
-		<string>CPUFriend</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/acidanthera/CPUFriend</string>
-		<key>Type</key>
-		<string>Lilu</string>
-	</dict>
-	<dict>
-		<key>Description</key>
-		<string>A Lilu plugin that unlocks the Night Shift function for all Macs</string>
-		<key>Name</key>
-		<string>NightShiftUnlocker</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/0xFireWolf/NightShiftUnlocker</string>
-		<key>Type</key>
-		<string>Lilu</string>
-	</dict>
-	<dict>
-		<key>Description</key>
-		<string>An open-source kernel extension providing patches for unsupported Atheros cards</string>
-		<key>Name</key>
-		<string>ATH9KFixup</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/RehabMan/ATH9KFixup</string>
-		<key>Type</key>
-		<string>Lilu</string>
-	</dict>
-	<dict>
-		<key>Description</key>
-		<string>Lilu Kernel extension for enabling Sidecar support on the unsupported SMBIOS</string>
-		<key>Name</key>
-		<string>SidecarFixup</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/acidanthera/SidecarFixup</string>
-		<key>Type</key>
-		<string>Lilu</string>
-	</dict>
-	<dict>
-		<key>Description</key>
-		<string>An open-source kernel extension providing a sync between RTC variables and NVRAM</string>
-		<key>Name</key>
-		<string>HibernationFixup</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/acidanthera/HibernationFixup</string>
-		<key>Type</key>
-		<string>Lilu</string>
+		<string>RehabMan</string>
 	</dict>
 	<dict>
 		<key>Description</key>
@@ -205,52 +23,56 @@
 		<string>Lilu</string>
 	</dict>
 	<dict>
+		<key>BundleID</key>
+		<string>AirportItlwm</string>
 		<key>Description</key>
-		<string>A Lilu plugin that disables the hardware JPEG decoding feature of the AppleVPA framework that breaks Preview and Quicklook on some systems</string>
+		<string>An OpenBSD-based macOS Intel wireless card driver for supported devices that behaves like an integrated AirPort card</string>
 		<key>Name</key>
-		<string>NoVPAJpeg</string>
+		<string>AirportItlwm</string>
 		<key>ProjectUrl</key>
-		<string>https://github.com/vulgo/NoVPAJpeg</string>
+		<string>https://github.com/OpenIntelWireless/itlwm</string>
 		<key>Type</key>
-		<string>Lilu</string>
+		<string>Kext</string>
 	</dict>
 	<dict>
+		<key>BundleID</key>
+		<string>AirportItlwm</string>
 		<key>Description</key>
-		<string>Lilu plugin for showing the memory tab on MacBookAir and MacBookPro10,x platforms; the tab is normally hidden as these models have soldered memory</string>
+		<string>Revived AirportItlwm fork by jzrodriguez98 with AirDrop &amp; AppleVTD for Sequoia &amp; Tahoe.</string>
 		<key>Name</key>
-		<string>SystemProfilerMemoryFixup</string>
+		<string>AirportItlwm (Fork)</string>
 		<key>ProjectUrl</key>
-		<string>https://github.com/Goldfish64/SystemProfilerMemoryFixup</string>
-		<key>Type</key>
-		<string>Lilu</string>
-	</dict>
-	<dict>
-		<key>Description</key>
-		<string>This kext attempts to inject USB ports for each controller and for hubs as well; could be complemented with a custom SSDT-UIAC.aml</string>
-		<key>Name</key>
-		<string>USBInjectAll</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/daliansky/OS-X-USB-Inject-All</string>
+		<string>https://github.com/jzrodriguez98/itlwm</string>
 		<key>Type</key>
 		<string>Kext</string>
 	</dict>
 	<dict>
 		<key>Description</key>
-		<string>Implements an Advanced Configuration and Power Interface (ACPI) based battery manager kernel extension (kext/driver) for non-Apple laptops running OS X</string>
+		<string>VoodooI2C HID plugin for add support ALPS touchpad</string>
 		<key>Name</key>
-		<string>ACPIBatteryManager</string>
+		<string>AlpsHID</string>
 		<key>ProjectUrl</key>
-		<string>https://github.com/RehabMan/OS-X-ACPI-Battery-Driver</string>
+		<string>https://github.com/blankmac/AlpsHID</string>
 		<key>Type</key>
-		<string>RehabMan</string>
+		<string>VoodooI2C</string>
 	</dict>
 	<dict>
 		<key>Description</key>
-		<string>Allows reading Embedded Controller fields over 1 byte long, vastly reducing the amount of ACPI modification needed (if any) for working battery status</string>
+		<string>Power management, monitoring and VirtualSMC plugin for AMD processors</string>
 		<key>Name</key>
-		<string>ECEnabler</string>
+		<string>AMDRyzenCPUPowerManagement</string>
 		<key>ProjectUrl</key>
-		<string>https://github.com/1Revenger1/ECEnabler</string>
+		<string>https://github.com/trulyspinach/SMCAMDProcessor</string>
+		<key>Type</key>
+		<string>Lilu</string>
+	</dict>
+	<dict>
+		<key>Description</key>
+		<string>An open-source kernel extension enabling native macOS HD audio for non-officially supported codecs without any file-system modifications</string>
+		<key>Name</key>
+		<string>AppleALC</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/acidanthera/AppleALC</string>
 		<key>Type</key>
 		<string>Lilu</string>
 	</dict>
@@ -268,6 +90,30 @@
 	</dict>
 	<dict>
 		<key>Description</key>
+		<string>An Intel E1000 network driver based on Linux code</string>
+		<key>DownloadUrl</key>
+		<string>https://sourceforge.net/projects/osx86drivers/files/latest/download</string>
+		<key>Name</key>
+		<string>AppleIntelE1000</string>
+		<key>ProjectUrl</key>
+		<string>https://sourceforge.net/p/osx86drivers</string>
+		<key>Type</key>
+		<string>Kext</string>
+	</dict>
+	<dict>
+		<key>Description</key>
+		<string>A first effort to create an Intel wireless adapter on MacOS with code as a rewrite from Linux driver; it is now bandoned in favour of "itlmw" by the same author</string>
+		<key>Name</key>
+		<string>AppleIntelWifiAdapter</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/zxystd/AppleIntelWifiAdapter</string>
+		<key>Superseder</key>
+		<string>itlwm</string>
+		<key>Type</key>
+		<string>Kext</string>
+	</dict>
+	<dict>
+		<key>Description</key>
 		<string>A VirtualSMC plugin that provides native support for ALS, keyboard backlight and Fn keys for Asus laptops on macOS</string>
 		<key>Name</key>
 		<string>AsusSMC</string>
@@ -278,11 +124,11 @@
 	</dict>
 	<dict>
 		<key>Description</key>
-		<string>A VirtualSMC plugin, Allow syncing SMC keys like sensors reading and battery conservation mode for Lenovo laptops on macOS</string>
+		<string>An open-source kernel extension providing patches for unsupported Atheros cards</string>
 		<key>Name</key>
-		<string>YogaSMC</string>
+		<string>ATH9KFixup</string>
 		<key>ProjectUrl</key>
-		<string>https://github.com/zhen-zen/YogaSMC</string>
+		<string>https://github.com/RehabMan/ATH9KFixup</string>
 		<key>Type</key>
 		<string>Lilu</string>
 	</dict>
@@ -321,6 +167,28 @@
 		<string>Lilu</string>
 	</dict>
 	<dict>
+		<key>BundleID</key>
+		<string>BrightnessKeys</string>
+		<key>Description</key>
+		<string>A driver that loads the Brightness Keys</string>
+		<key>Name</key>
+		<string>BrightnessKeys</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/acidanthera/BrightnessKeys</string>
+		<key>Type</key>
+		<string>Lilu</string>
+	</dict>
+	<dict>
+		<key>Description</key>
+		<string>An open-source kernel extension providing patches for IOBluetoothFamily</string>
+		<key>Name</key>
+		<string>BT4LEContinuityFixup</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/acidanthera/BT4LEContinuityFixup</string>
+		<key>Type</key>
+		<string>Lilu</string>
+	</dict>
+	<dict>
 		<key>Description</key>
 		<string>Used for updating EAPD (External Amplifier) state on HDA (High Definition Audio) codecs that use given amp on Speaker or Headphone nodes (both, or even extra ones in some cases)</string>
 		<key>Name</key>
@@ -343,6 +211,96 @@
 		<string>WhateverGreen</string>
 		<key>Type</key>
 		<string>Lilu</string>
+	</dict>
+	<dict>
+		<key>Description</key>
+		<string>A Lilu plugin for dynamic power management data injection</string>
+		<key>Name</key>
+		<string>CPUFriend</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/acidanthera/CPUFriend</string>
+		<key>Type</key>
+		<string>Lilu</string>
+	</dict>
+	<dict>
+		<key>Description</key>
+		<string>An Lilu plugin that optimizes Intel heterogeneous core configuration.</string>
+		<key>Name</key>
+		<string>CpuTopologyRebuild</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/b00t0x/CpuTopologyRebuild</string>
+		<key>Type</key>
+		<string>Lilu</string>
+	</dict>
+	<dict>
+		<key>Description</key>
+		<string>Combining functionality of VoodooTSCSync and disabling xcpm_urgency if TSC is not in sync. It should solve some kernel panics after wake</string>
+		<key>Name</key>
+		<string>CpuTscSync</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/acidanthera/CpuTscSync</string>
+		<key>Type</key>
+		<string>Lilu</string>
+	</dict>
+	<dict>
+		<key>Description</key>
+		<string>Lilu kernel extension for installing Rosetta Cryptex (OS.dmg) in macOS Ventura; mainly applicable for systems lacking the AVX2.0 CPU instruction.</string>
+		<key>Name</key>
+		<string>CryptexFixup</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/acidanthera/CryptexFixup</string>
+		<key>Type</key>
+		<string>Lilu</string>
+	</dict>
+	<dict>
+		<key>Description</key>
+		<string>A Lilu plugin intended to enable debug output in the macOS kernel</string>
+		<key>Name</key>
+		<string>DebugEnhancer</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/acidanthera/DebugEnhancer</string>
+		<key>Type</key>
+		<string>Lilu</string>
+	</dict>
+	<dict>
+		<key>Description</key>
+		<string>Lilu plugin for disabling the "The disk you inserted was not readable by this computer" message at boot on 10.9 or later; useful if you have other disks with filesystems unknown to macOS</string>
+		<key>Name</key>
+		<string>DiskArbitrationFixup</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/Goldfish64/DiskArbitrationFixup</string>
+		<key>Type</key>
+		<string>Lilu</string>
+	</dict>
+	<dict>
+		<key>Description</key>
+		<string>Allows reading Embedded Controller fields over 1 byte long, vastly reducing the amount of ACPI modification needed (if any) for working battery status</string>
+		<key>Name</key>
+		<string>ECEnabler</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/1Revenger1/ECEnabler</string>
+		<key>Type</key>
+		<string>Lilu</string>
+	</dict>
+	<dict>
+		<key>Description</key>
+		<string>Disable EFICheck.kext to avoid Firmware changes detected errors.</string>
+		<key>Name</key>
+		<string>EFICheckDisabler</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/w19996/EFICheckDisabler</string>
+		<key>Type</key>
+		<string>Kext</string>
+	</dict>
+	<dict>
+		<key>Description</key>
+		<string>macOS kernel extension for devices complying with the Secure Digital Host Controller (SDHC) specification.</string>
+		<key>Name</key>
+		<string>EmeraldSDHC</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/acidanthera/EmeraldSDHC</string>
+		<key>Type</key>
+		<string>Kext</string>
 	</dict>
 	<dict>
 		<key>Description</key>
@@ -378,6 +336,36 @@
 	</dict>
 	<dict>
 		<key>Description</key>
+		<string>Driver for emulation SMC device with hardware sensors support</string>
+		<key>Name</key>
+		<string>FakeSMC3_with_plugins</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/CloverHackyColor/FakeSMC3_with_plugins</string>
+		<key>Type</key>
+		<string>Kext</string>
+	</dict>
+	<dict>
+		<key>Description</key>
+		<string>Lilu plugin providing Sidecar and other functions</string>
+		<key>Name</key>
+		<string>FeatureUnlock</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/acidanthera/FeatureUnlock</string>
+		<key>Type</key>
+		<string>Lilu</string>
+	</dict>
+	<dict>
+		<key>Description</key>
+		<string>A Lilu plugin that makes System Information recognize your builtin USB card reader as a native one.</string>
+		<key>Name</key>
+		<string>GenericCardReaderFriend</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/Baio1977/GenericCardReaderFriend</string>
+		<key>Type</key>
+		<string>Lilu</string>
+	</dict>
+	<dict>
+		<key>Description</key>
 		<string>Fork of Zenith432's GenericUSBXHCI USB 3.0 driver for OS X</string>
 		<key>Name</key>
 		<string>GenericUSBXHCI</string>
@@ -385,6 +373,96 @@
 		<string>https://github.com/RehabMan/OS-X-Generic-USB3</string>
 		<key>Type</key>
 		<string>Kext</string>
+	</dict>
+	<dict>
+		<key>Description</key>
+		<string>An open-source kernel extension providing a sync between RTC variables and NVRAM</string>
+		<key>Name</key>
+		<string>HibernationFixup</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/acidanthera/HibernationFixup</string>
+		<key>Type</key>
+		<string>Lilu</string>
+	</dict>
+	<dict>
+		<key>BundleID</key>
+		<string>HoRNDIS</string>
+		<key>Description</key>
+		<string>Android USB tethering driver for Mac OS X</string>
+		<key>Name</key>
+		<string>HoRNDIS9.2</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/w19996/HoRNDIS</string>
+		<key>Type</key>
+		<string>Kext</string>
+	</dict>
+	<dict>
+		<key>Description</key>
+		<string>Make PCIe drives appear internal</string>
+		<key>Name</key>
+		<string>Innie</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/cdf/Innie</string>
+		<key>Type</key>
+		<string>Kext</string>
+	</dict>
+	<dict>
+		<key>Description</key>
+		<string>A driver that loads the Intel BTLE driver firmware on supported devices</string>
+		<key>Name</key>
+		<string>IntelBluetoothFirmware</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/OpenIntelWireless/IntelBluetoothFirmware</string>
+		<key>Type</key>
+		<string>Kext</string>
+	</dict>
+	<dict>
+		<key>BundleID</key>
+		<string>IntelBluetoothFirmware</string>
+		<key>Description</key>
+		<string>IntelBluetoothFirmware fork by lshbluesky for Sequoia &amp; Tahoe.</string>
+		<key>Name</key>
+		<string>IntelBluetoothFirmware (Fork)</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/lshbluesky/IntelBluetoothFirmware</string>
+		<key>Type</key>
+		<string>Kext</string>
+	</dict>
+	<dict>
+		<key>BundleID</key>
+		<string>IntelBTPatcher</string>
+		<key>Description</key>
+		<string>Lilu plugin that patches Intel Bluetooth drivers on macOS.</string>
+		<key>Name</key>
+		<string>IntelBTPatcher</string>
+		<key>ProjectUrl</key>
+		<string>https://github.comOpenIntelWireless/IntelBluetoothFirmware</string>
+		<key>Type</key>
+		<string>Lilu</string>
+	</dict>
+	<dict>
+		<key>BundleID</key>
+		<string>IntelBTPatcher</string>
+		<key>Description</key>
+		<string>IntelBTPatcher fork by jzrodriguez98 with AirDrop for Sequoia &amp; Tahoe.</string>
+		<key>Name</key>
+		<string>IntelBTPatcher (AirDrop Fork)</string>
+		<key>ProjectUrl</key>
+		<string>https://github.comjzrodriguez98/itlwm</string>
+		<key>Type</key>
+		<string>Lilu</string>
+	</dict>
+	<dict>
+		<key>BundleID</key>
+		<string>IntelBTPatcher</string>
+		<key>Description</key>
+		<string>IntelBTPatcher fork by lshbluesky with Sequoia &amp; Tahoe BLE fixes.</string>
+		<key>Name</key>
+		<string>IntelBTPatcher (Bluetooth Fork)</string>
+		<key>ProjectUrl</key>
+		<string>https://github.comlshbluesky/IntelBluetoothFirmware</string>
+		<key>Type</key>
+		<string>Lilu</string>
 	</dict>
 	<dict>
 		<key>Description</key>
@@ -409,18 +487,6 @@
 		<string>WhateverGreen</string>
 		<key>Type</key>
 		<string>Lilu</string>
-	</dict>
-	<dict>
-		<key>Description</key>
-		<string>An Intel E1000 network driver based on Linux code</string>
-		<key>DownloadUrl</key>
-		<string>https://sourceforge.net/projects/osx86drivers/files/latest/download</string>
-		<key>Name</key>
-		<string>AppleIntelE1000</string>
-		<key>ProjectUrl</key>
-		<string>https://sourceforge.net/p/osx86drivers</string>
-		<key>Type</key>
-		<string>Kext</string>
 	</dict>
 	<dict>
 		<key>BundleID</key>
@@ -448,11 +514,75 @@
 	</dict>
 	<dict>
 		<key>Description</key>
+		<string>Standalone Intel HD Audio driver injected by OpenCore or Clover, without Lilu, AppleALC or AppleHDA</string>
+		<key>Name</key>
+		<string>IOAudioHDA</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/chris1111/IOAudioHDA</string>
+		<key>Type</key>
+		<string>Driver</string>
+	</dict>
+	<dict>
+		<key>BundleID</key>
+		<string>itlwm</string>
+		<key>Description</key>
+		<string>An OpenBSD-based macOS Intel wireless card driver for supported devices that behaves as an Ethernet card; must be accompanied by HeliPort.app to control it</string>
+		<key>Name</key>
+		<string>itlwm</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/OpenIntelWireless/itlwm</string>
+		<key>Type</key>
+		<string>Kext</string>
+	</dict>
+	<dict>
+		<key>BundleID</key>
+		<string>itlwm</string>
+		<key>Description</key>
+		<string>Revived itlwm fork by jzrodriguez98 with AppleVTD for Sequoia &amp; Tahoe.</string>
+		<key>Name</key>
+		<string>itlwm (Fork)</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/jzrodriguez98/itlwm</string>
+		<key>Type</key>
+		<string>Kext</string>
+	</dict>
+	<dict>
+		<key>Description</key>
+		<string>An open-source kernel extension bringing a platform for arbitrary kext, library and program patching throughout the system for macOS</string>
+		<key>Name</key>
+		<string>Lilu</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/acidanthera/Lilu</string>
+		<key>Type</key>
+		<string>Lilu</string>
+	</dict>
+	<dict>
+		<key>Description</key>
 		<string>A Lilu helper for those who prefer to leave everything inside /Library/Extensions and /System/Library/Extensions</string>
 		<key>Name</key>
 		<string>LiluFriend</string>
 		<key>ProjectUrl</key>
 		<string>https://github.com/PMheart/LiluFriend</string>
+		<key>Type</key>
+		<string>Lilu</string>
+	</dict>
+	<dict>
+		<key>Description</key>
+		<string>A macOS driver for Realtek RTL8125 2.5GBit Ethernet Controllers</string>
+		<key>Name</key>
+		<string>LucyRTL8125Ethernet</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/Mieze/LucyRTL8125Ethernet</string>
+		<key>Type</key>
+		<string>Kext</string>
+	</dict>
+	<dict>
+		<key>Description</key>
+		<string>Hyper-V integration support for macOS</string>
+		<key>Name</key>
+		<string>MacHyperVSupport</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/acidanthera/MacHyperVSupport</string>
 		<key>Type</key>
 		<string>Lilu</string>
 	</dict>
@@ -468,23 +598,61 @@
 	</dict>
 	<dict>
 		<key>Description</key>
-		<string>Enable Mac App Store access even if you don't have a built-in Ethernet (LAN) port with supporting drivers</string>
+		<string>A Lilu plugin that unlocks the Night Shift function for all Macs</string>
 		<key>Name</key>
-		<string>NullEthernet</string>
+		<string>NightShiftUnlocker</string>
 		<key>ProjectUrl</key>
-		<string>https://github.com/RehabMan/OS-X-Null-Ethernet</string>
+		<string>https://github.com/0xFireWolf/NightShiftUnlocker</string>
+		<key>Type</key>
+		<string>Lilu</string>
+	</dict>
+	<dict>
+		<key>Description</key>
+		<string>Lilu plugin adding support for the Vega graphics in AMD Ryzen APUs</string>
+		<key>Name</key>
+		<string>NootedRed</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/ChefKissInc/NootedRed</string>
+		<key>Type</key>
+		<string>Lilu</string>
+	</dict>
+	<dict>
+		<key>Description</key>
+		<string>Lilu plugin for disabling Touch ID support; recommended to use only with Apple laptop SMBIOS</string>
+		<key>Name</key>
+		<string>NoTouchID</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/al3xtjames/NoTouchID</string>
+		<key>Type</key>
+		<string>Lilu</string>
+	</dict>
+	<dict>
+		<key>Description</key>
+		<string>A Lilu plugin that disables the hardware JPEG decoding feature of the AppleVPA framework that breaks Preview and Quicklook on some systems</string>
+		<key>Name</key>
+		<string>NoVPAJpeg</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/vulgo/NoVPAJpeg</string>
+		<key>Type</key>
+		<string>Lilu</string>
+	</dict>
+	<dict>
+		<key>Description</key>
+		<string>Another problem for OS X running on non-Apple hardware (virtual or otherwise) is the AppleIntelCPUPowerManagement kernel extension which tends to either panic the machine or spew endless debug messages to the console regarding the HPET and its relationship to the CPU</string>
+		<key>Name</key>
+		<string>NullCPUPowerManagement</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/corpnewt/NullCPUPowerManagement</string>
 		<key>Type</key>
 		<string>Kext</string>
 	</dict>
 	<dict>
 		<key>Description</key>
-		<string>Fixes the NVIDIA web driver's blank window issue on macOS Sierra with a small and safe kernel patch</string>
+		<string>Enable Mac App Store access even if you don't have a built-in Ethernet (LAN) port with supporting drivers</string>
 		<key>Name</key>
-		<string>NVWebDriverLibValFix</string>
+		<string>NullEthernet</string>
 		<key>ProjectUrl</key>
-		<string>https://github.com/mologie/NVWebDriverLibValFix</string>
-		<key>Superseder</key>
-		<string>WhateverGreen</string>
+		<string>https://github.com/RehabMan/OS-X-Null-Ethernet</string>
 		<key>Type</key>
 		<string>Kext</string>
 	</dict>
@@ -502,116 +670,6 @@
 	</dict>
 	<dict>
 		<key>Description</key>
-		<string>An open-source driver for the Realtek RTL8111/8168 family of network controllers</string>
-		<key>Name</key>
-		<string>RealtekRTL8111</string>
-		<key>ProjectFileUrl</key>
-		<string>https://github.com/Mieze/RTL8111_driver_for_OS_X/raw/master/RealtekRTL8111.xcodeproj</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/Mieze/RTL8111_driver_for_OS_X</string>
-		<key>Scheme</key>
-		<string>RealtekRTL8111-V2</string>
-		<key>Type</key>
-		<string>Kext</string>
-	</dict>
-	<dict>
-		<key>Description</key>
-		<string>VoodooHDA is an open-source audio driver for devices compliant with the Intel High Definition Audio specification</string>
-		<key>DownloadUrl</key>
-		<string>https://sourceforge.net/projects/voodoohda/files/latest/download</string>
-		<key>Name</key>
-		<string>VoodooHDA</string>
-		<key>ProjectFileUrl</key>
-		<string>https://sourceforge.net/p/voodoohda/code/HEAD/tree/branches/zdev/VoodooHDA.xcodeproj?format=raw</string>
-		<key>ProjectUrl</key>
-		<string>https://sourceforge.net/p/voodoohda</string>
-		<key>Type</key>
-		<string>Driver</string>
-	</dict>
-	<dict>
-		<key>Description</key>
-		<string>VoodooI2C is a project consisting of macOS kernel extensions that add support for I2C bus devices</string>
-		<key>Name</key>
-		<string>VoodooI2C</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/alexandred/VoodooI2C</string>
-		<key>Type</key>
-		<string>Lilu</string>
-	</dict>
-	<dict>
-		<key>Description</key>
-		<string>VoodooI2C HID plugin for add support ALPS touchpad</string>
-		<key>Name</key>
-		<string>AlpsHID</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/blankmac/AlpsHID</string>
-		<key>Type</key>
-		<string>VoodooI2C</string>
-	</dict>
-	<dict>
-		<key>BundleID</key>
-		<string>PS2Controller</string>
-		<key>Description</key>
-		<string>Contains updated Voodoo PS/2 Controller, improved Keyboard &amp; Synaptics TouchPad support</string>
-		<key>Name</key>
-		<string>VoodooPS2Controller</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/acidanthera/VoodooPS2</string>
-		<key>Type</key>
-		<string>Kext</string>
-	</dict>
-	<dict>
-		<key>Description</key>
-		<string>A kernel extension which will synchronize the TSC on any Intel CPUs</string>
-		<key>Name</key>
-		<string>VoodooTSCSync</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/RehabMan/VoodooTSCSync</string>
-		<key>Type</key>
-		<string>Kext</string>
-	</dict>
-	<dict>
-		<key>Description</key>
-		<string>Combining functionality of VoodooTSCSync and disabling xcpm_urgency if TSC is not in sync. It should solve some kernel panics after wake</string>
-		<key>Name</key>
-		<string>CpuTscSync</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/acidanthera/CpuTscSync</string>
-		<key>Type</key>
-		<string>Lilu</string>
-	</dict>
-	<dict>
-		<key>Description</key>
-		<string>An open-source trackpad aggregator kernel extension providing Magic Trackpad 2 software emulation for arbitrary input sources like VoodooPS2</string>
-		<key>Name</key>
-		<string>VoodooInput</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/acidanthera/VoodooInput</string>
-		<key>Type</key>
-		<string>Kext</string>
-	</dict>
-	<dict>
-		<key>Description</key>
-		<string>A port for macOS of Synaptic's RMI code from Linux. RMI4 is used for touchscreens, touchpads and other sensors</string>
-		<key>Name</key>
-		<string>VoodooRMI</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/VoodooSMBus/VoodooRMI</string>
-		<key>Type</key>
-		<string>Kext</string>
-	</dict>
-	<dict>
-		<key>Description</key>
-		<string>VoodooSMBus provides a kernel extension (driver) for macOS that adds support for the SMBus capabilities of Intel I/O Controller Hubs (ICH), also called i801 SMBus</string>
-		<key>Name</key>
-		<string>VoodooSMBus</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/VoodooSMBus/VoodooSMBus</string>
-		<key>Type</key>
-		<string>Kext</string>
-	</dict>
-	<dict>
-		<key>Description</key>
 		<string>NVMeFix applies a set of patches to the Apple NVMe storage driver IONVMeFamily; useful when using non-Apple NVMe drives</string>
 		<key>Name</key>
 		<string>NVMeFix</string>
@@ -622,79 +680,23 @@
 	</dict>
 	<dict>
 		<key>Description</key>
-		<string>Lilu kernel extension for installing Rosetta Cryptex (OS.dmg) in macOS Ventura; mainly applicable for systems lacking the AVX2.0 CPU instruction.</string>
+		<string>Fixes the NVIDIA web driver's blank window issue on macOS Sierra with a small and safe kernel patch</string>
 		<key>Name</key>
-		<string>CryptexFixup</string>
+		<string>NVWebDriverLibValFix</string>
 		<key>ProjectUrl</key>
-		<string>https://github.com/acidanthera/CryptexFixup</string>
-		<key>Type</key>
-		<string>Lilu</string>
-	</dict>
-	<dict>
-		<key>Description</key>
-		<string>macOS kernel extension for devices complying with the Secure Digital Host Controller (SDHC) specification.</string>
-		<key>Name</key>
-		<string>EmeraldSDHC</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/acidanthera/EmeraldSDHC</string>
-		<key>Type</key>
-		<string>Kext</string>
-	</dict>
-	<dict>
-		<key>Description</key>
-		<string>A driver that loads the Intel BTLE driver firmware on supported devices</string>
-		<key>Name</key>
-		<string>IntelBluetoothFirmware</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/OpenIntelWireless/IntelBluetoothFirmware</string>
-		<key>Type</key>
-		<string>Kext</string>
-	</dict>
-	<dict>
-		<key>Description</key>
-		<string>A first effort to create an Intel wireless adapter on MacOS with code as a rewrite from Linux driver; it is now bandoned in favour of "itlmw" by the same author</string>
-		<key>Name</key>
-		<string>AppleIntelWifiAdapter</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/zxystd/AppleIntelWifiAdapter</string>
+		<string>https://github.com/mologie/NVWebDriverLibValFix</string>
 		<key>Superseder</key>
-		<string>itlwm</string>
+		<string>WhateverGreen</string>
 		<key>Type</key>
 		<string>Kext</string>
 	</dict>
 	<dict>
-		<key>BundleID</key>
-		<string>BrightnessKeys</string>
 		<key>Description</key>
-		<string>A driver that loads the Brightness Keys</string>
+		<string>A macOS kext for Metal driver patches for Vega M.</string>
 		<key>Name</key>
-		<string>BrightnessKeys</string>
+		<string>Polaris22Fixup</string>
 		<key>ProjectUrl</key>
-		<string>https://github.com/acidanthera/BrightnessKeys</string>
-		<key>Type</key>
-		<string>Lilu</string>
-	</dict>
-	<dict>
-		<key>BundleID</key>
-		<string>AirportItlwm</string>
-		<key>Description</key>
-		<string>An OpenBSD-based macOS Intel wireless card driver for supported devices that behaves like an integrated AirPort card</string>
-		<key>Name</key>
-		<string>AirportItlwm</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/OpenIntelWireless/itlwm</string>
-		<key>Type</key>
-		<string>Kext</string>
-	</dict>
-	<dict>
-		<key>BundleID</key>
-		<string>itlwm</string>
-		<key>Description</key>
-		<string>An OpenBSD-based macOS Intel wireless card driver for supported devices that behaves as an Ethernet card; must be accompanied by HeliPort.app to control it</string>
-		<key>Name</key>
-		<string>itlwm</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/OpenIntelWireless/itlwm</string>
+		<string>https://github.com/Baio1977/Polaris22Fixup</string>
 		<key>Type</key>
 		<string>Kext</string>
 	</dict>
@@ -711,108 +713,60 @@
 		<string>kext</string>
 	</dict>
 	<dict>
-		<key>BundleID</key>
-		<string>RTSF</string>
 		<key>Description</key>
-		<string>A Lilu plugin that makes System Information recognize your builtin USB card reader as a native one.</string>
+		<string>An open-source driver for the Realtek RTL8111/8168 family of network controllers</string>
 		<key>Name</key>
-		<string>RealtekCardReaderFriend</string>
+		<string>RealtekRTL8111</string>
+		<key>ProjectFileUrl</key>
+		<string>https://github.com/Mieze/RTL8111_driver_for_OS_X/raw/master/RealtekRTL8111.xcodeproj</string>
 		<key>ProjectUrl</key>
-		<string>https://github.com/Baio1977/RealtekCardReaderFriend</string>
-		<key>Type</key>
-		<string>Lilu</string>
-	</dict>
-	<dict>
-		<key>Description</key>
-		<string>Hyper-V integration support for macOS</string>
-		<key>Name</key>
-		<string>MacHyperVSupport</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/acidanthera/MacHyperVSupport</string>
-		<key>Type</key>
-		<string>Lilu</string>
-	</dict>
-	<dict>
-		<key>Description</key>
-		<string>Make PCIe drives appear internal</string>
-		<key>Name</key>
-		<string>Innie</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/cdf/Innie</string>
+		<string>https://github.com/Mieze/RTL8111_driver_for_OS_X</string>
+		<key>Scheme</key>
+		<string>RealtekRTL8111-V2</string>
 		<key>Type</key>
 		<string>Kext</string>
 	</dict>
 	<dict>
 		<key>Description</key>
-		<string>A Lilu plugin intended to enable debug output in the macOS kernel</string>
+		<string>Lilu Kernel extension for blocking unwanted processes causing compatibility issues on different hardware and unlocking the support for certain features restricted to other hardware.</string>
 		<key>Name</key>
-		<string>DebugEnhancer</string>
+		<string>RestrictEvents</string>
 		<key>ProjectUrl</key>
-		<string>https://github.com/acidanthera/DebugEnhancer</string>
-		<key>Type</key>
-		<string>Lilu</string>
-	</dict>
-	<dict>
-		<key>Description</key>
-		<string>Power management, monitoring and VirtualSMC plugin for AMD processors</string>
-		<key>Name</key>
-		<string>AMDRyzenCPUPowerManagement</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/trulyspinach/SMCAMDProcessor</string>
+		<string>https://github.com/acidanthera/RestrictEvents</string>
 		<key>Type</key>
 		<string>Lilu</string>
 	</dict>
 	<dict>
 		<key>BundleID</key>
-		<string>HoRNDIS</string>
+		<string>ReYogaSMC</string>
 		<key>Description</key>
-		<string>Android USB tethering driver for Mac OS X</string>
+		<string>Fork by hoaug-tran: restructures the abandoned YogaSMC driver with modern macOS compatibility, Legion/IdeaPad/ThinkPad controls, and HP WMI sensors.</string>
 		<key>Name</key>
-		<string>HoRNDIS9.2</string>
+		<string>ReYogaSMC</string>
 		<key>ProjectUrl</key>
-		<string>https://github.com/w19996/HoRNDIS</string>
-		<key>Type</key>
-		<string>Kext</string>
-	</dict>
-	<dict>
-		<key>Description</key>
-		<string>Disable EFICheck.kext to avoid Firmware changes detected errors.</string>
-		<key>Name</key>
-		<string>EFICheckDisabler</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/w19996/EFICheckDisabler</string>
-		<key>Type</key>
-		<string>Kext</string>
-	</dict>
-	<dict>
-		<key>Description</key>
-		<string>A Lilu plugin that makes System Information recognize your builtin USB card reader as a native one.</string>
-		<key>Name</key>
-		<string>GenericCardReaderFriend</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/Baio1977/GenericCardReaderFriend</string>
+		<string>https://github.com/hoaug-tran/ReYogaSMC</string>
 		<key>Type</key>
 		<string>Lilu</string>
 	</dict>
 	<dict>
 		<key>Description</key>
-		<string>An Lilu plugin that optimizes Intel heterogeneous core configuration.</string>
+		<string>An open-source kernel extension providing a way to emulate some offsets in CMOS (RTC) memory; it can help you to avoid some conflicts between osx AppleRTC and firmware/BIOS of your PC</string>
 		<key>Name</key>
-		<string>CpuTopologyRebuild</string>
+		<string>RTCMemoryFixup</string>
 		<key>ProjectUrl</key>
-		<string>https://github.com/b00t0x/CpuTopologyRebuild</string>
+		<string>https://github.com/acidanthera/RTCMemoryFixup</string>
 		<key>Type</key>
 		<string>Lilu</string>
 	</dict>
 	<dict>
 		<key>Description</key>
-		<string>Making USB mapping simple(r)</string>
+		<string>Lilu Kernel extension for enabling Sidecar support on the unsupported SMBIOS</string>
 		<key>Name</key>
-		<string>USBToolBox</string>
+		<string>SidecarFixup</string>
 		<key>ProjectUrl</key>
-		<string>https://github.com/USBToolBox/kext</string>
+		<string>https://github.com/acidanthera/SidecarFixup</string>
 		<key>Type</key>
-		<string>Kext</string>
+		<string>Lilu</string>
 	</dict>
 	<dict>
 		<key>Description</key>
@@ -846,6 +800,16 @@
 	</dict>
 	<dict>
 		<key>Description</key>
+		<string>Loads the firmware for MediaTek MT7921/MT7922 USB Bluetooth</string>
+		<key>Name</key>
+		<string>SimpleMtkBtFw</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/laobamac/SimpleMtkBtFw</string>
+		<key>Type</key>
+		<string>Kext</string>
+	</dict>
+	<dict>
+		<key>Description</key>
 		<string>A macOS driver for Realtek RTL8125/8126 2.5/5GBit Ethernet Controllers</string>
 		<key>Name</key>
 		<string>SimpleRTK5</string>
@@ -866,43 +830,151 @@
 	</dict>
 	<dict>
 		<key>Description</key>
-		<string>Loads the firmware for MediaTek MT7921/MT7922 USB Bluetooth</string>
+		<string>Patching SmallTree to support I211-AT controllers</string>
 		<key>Name</key>
-		<string>SimpleMtkBtFw</string>
+		<string>SmallTree-I211-AT-patch</string>
 		<key>ProjectUrl</key>
-		<string>https://github.com/laobamac/SimpleMtkBtFw</string>
+		<string>https://github.com/khronokernel/SmallTree-I211-AT-patch</string>
 		<key>Type</key>
 		<string>Kext</string>
 	</dict>
 	<dict>
 		<key>Description</key>
-		<string>A macOS kext for Metal driver patches for Vega M.</string>
+		<string>Lilu plugin for showing the memory tab on MacBookAir and MacBookPro10,x platforms; the tab is normally hidden as these models have soldered memory</string>
 		<key>Name</key>
-		<string>Polaris22Fixup</string>
+		<string>SystemProfilerMemoryFixup</string>
 		<key>ProjectUrl</key>
-		<string>https://github.com/Baio1977/Polaris22Fixup</string>
-		<key>Type</key>
-		<string>Kext</string>
-	</dict>
-	<dict>
-		<key>Description</key>
-		<string>Lilu plugin adding support for the Vega graphics in AMD Ryzen APUs</string>
-		<key>Name</key>
-		<string>NootedRed</string>
-		<key>ProjectUrl</key>
-		<string>https://github.com/ChefKissInc/NootedRed</string>
+		<string>https://github.com/Goldfish64/SystemProfilerMemoryFixup</string>
 		<key>Type</key>
 		<string>Lilu</string>
 	</dict>
 	<dict>
 		<key>Description</key>
-		<string>Standalone Intel HD Audio driver injected by OpenCore or Clover, without Lilu, AppleALC or AppleHDA</string>
+		<string>This kext attempts to inject USB ports for each controller and for hubs as well; could be complemented with a custom SSDT-UIAC.aml</string>
 		<key>Name</key>
-		<string>IOAudioHDA</string>
+		<string>USBInjectAll</string>
 		<key>ProjectUrl</key>
-		<string>https://github.com/chris1111/IOAudioHDA</string>
+		<string>https://github.com/daliansky/OS-X-USB-Inject-All</string>
+		<key>Type</key>
+		<string>Kext</string>
+	</dict>
+	<dict>
+		<key>Description</key>
+		<string>Making USB mapping simple(r)</string>
+		<key>Name</key>
+		<string>USBToolBox</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/USBToolBox/kext</string>
+		<key>Type</key>
+		<string>Kext</string>
+	</dict>
+	<dict>
+		<key>Description</key>
+		<string>Advanced Apple SMC emulator in the kernel; requires Lilu for full functionality</string>
+		<key>Name</key>
+		<string>VirtualSMC</string>
+		<key>PreBuildBash</key>
+		<string>$(OUTPUT_PATH)/VirtualSmcPkg/macbuild.tool</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/acidanthera/VirtualSMC</string>
+		<key>Type</key>
+		<string>Lilu</string>
+	</dict>
+	<dict>
+		<key>Description</key>
+		<string>VoodooHDA is an open-source audio driver for devices compliant with the Intel High Definition Audio specification</string>
+		<key>DownloadUrl</key>
+		<string>https://sourceforge.net/projects/voodoohda/files/latest/download</string>
+		<key>Name</key>
+		<string>VoodooHDA</string>
+		<key>ProjectFileUrl</key>
+		<string>https://sourceforge.net/p/voodoohda/code/HEAD/tree/branches/zdev/VoodooHDA.xcodeproj?format=raw</string>
+		<key>ProjectUrl</key>
+		<string>https://sourceforge.net/p/voodoohda</string>
 		<key>Type</key>
 		<string>Driver</string>
+	</dict>
+	<dict>
+		<key>Description</key>
+		<string>VoodooI2C is a project consisting of macOS kernel extensions that add support for I2C bus devices</string>
+		<key>Name</key>
+		<string>VoodooI2C</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/alexandred/VoodooI2C</string>
+		<key>Type</key>
+		<string>Lilu</string>
+	</dict>
+	<dict>
+		<key>Description</key>
+		<string>An open-source trackpad aggregator kernel extension providing Magic Trackpad 2 software emulation for arbitrary input sources like VoodooPS2</string>
+		<key>Name</key>
+		<string>VoodooInput</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/acidanthera/VoodooInput</string>
+		<key>Type</key>
+		<string>Kext</string>
+	</dict>
+	<dict>
+		<key>BundleID</key>
+		<string>PS2Controller</string>
+		<key>Description</key>
+		<string>Contains updated Voodoo PS/2 Controller, improved Keyboard &amp; Synaptics TouchPad support</string>
+		<key>Name</key>
+		<string>VoodooPS2Controller</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/acidanthera/VoodooPS2</string>
+		<key>Type</key>
+		<string>Kext</string>
+	</dict>
+	<dict>
+		<key>Description</key>
+		<string>A port for macOS of Synaptic's RMI code from Linux. RMI4 is used for touchscreens, touchpads and other sensors</string>
+		<key>Name</key>
+		<string>VoodooRMI</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/VoodooSMBus/VoodooRMI</string>
+		<key>Type</key>
+		<string>Kext</string>
+	</dict>
+	<dict>
+		<key>Description</key>
+		<string>VoodooSMBus provides a kernel extension (driver) for macOS that adds support for the SMBus capabilities of Intel I/O Controller Hubs (ICH), also called i801 SMBus</string>
+		<key>Name</key>
+		<string>VoodooSMBus</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/VoodooSMBus/VoodooSMBus</string>
+		<key>Type</key>
+		<string>Kext</string>
+	</dict>
+	<dict>
+		<key>Description</key>
+		<string>A kernel extension which will synchronize the TSC on any Intel CPUs</string>
+		<key>Name</key>
+		<string>VoodooTSCSync</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/RehabMan/VoodooTSCSync</string>
+		<key>Type</key>
+		<string>Kext</string>
+	</dict>
+	<dict>
+		<key>Description</key>
+		<string>Lilu plugin providing patches to select GPUs on macOS; requires Lilu 1.2.5 or newer</string>
+		<key>Name</key>
+		<string>WhateverGreen</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/acidanthera/WhateverGreen</string>
+		<key>Type</key>
+		<string>Lilu</string>
+	</dict>
+	<dict>
+		<key>Description</key>
+		<string>A VirtualSMC plugin, Allow syncing SMC keys like sensors reading and battery conservation mode for Lenovo laptops on macOS</string>
+		<key>Name</key>
+		<string>YogaSMC</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/zhen-zen/YogaSMC</string>
+		<key>Type</key>
+		<string>Lilu</string>
 	</dict>
 </array>
 </plist>

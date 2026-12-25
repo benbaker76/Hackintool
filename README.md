@@ -125,6 +125,7 @@ If you find Hackintool useful and want to support its development:
 - Translations: French (Matgen84), German (al6042), Korean (zisqo), Russian / Ukrainian (ctich), Chinese (daliansky, Bat.bat, penghubingzhou), Spanish (kaoskinkae), Italian (Baio1977)
 - Sparkle framework by Andy Matuschak
 - Icon & UI updates by ultratiem
+- ACPIRename unique binary ACPI patch logic [ACPIRename](https://github.com/corpnewt/ACPIRename) (corpnewt)
 - USB mapping approach from [USBMap](https://github.com/corpnewt/USBMap) (corpnewt)
 - Icons from [Tabler Icons](https://tabler.io/icons) (MIT)
 - Property list editor ported from [LNPropertyListEditor](https://github.com/LeoNatan/LNPropertyListEditor) by Leo Natan (MIT)

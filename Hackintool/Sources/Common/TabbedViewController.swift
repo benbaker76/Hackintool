@@ -11,6 +11,7 @@ import Cocoa
 class TabbedViewController: NSViewController, SectionContent {
 	struct Page {
 		let title: String
+		var toolTip: String? = nil
 		let viewController: NSViewController
 	}
 
@@ -25,6 +26,9 @@ class TabbedViewController: NSViewController, SectionContent {
 		self.selectionKey = "SelectedPage." + identifier
 		segmentedControl = NSSegmentedControl(labels: pages.map { $0.title }, trackingMode: .selectOne, target: nil, action: nil)
 		super.init(nibName: nil, bundle: nil)
+		for (idx, page) in pages.enumerated() {
+			segmentedControl.setToolTip(page.toolTip, forSegment: idx)
+		}
 		segmentedControl.target = self
 		segmentedControl.action = #selector(segmentChanged(_:))
 	}

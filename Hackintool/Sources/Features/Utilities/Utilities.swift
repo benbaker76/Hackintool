@@ -155,7 +155,7 @@ enum Utilities {
 		for name in names {
 			try? tables[name]?.write(to: folder.appendingPathComponent(name + ".aml"))
 		}
-		guard let iasl = Bundle.main.url(forResource: "iasl", withExtension: nil, subdirectory: "Utilities") else { return }
+		guard let iasl = IASLUpdater.iaslURL else { return }
 		Shell.runStreaming(iasl.path, ["-dl", "-f", "DSDT.aml"], currentDirectory: folder.path, output: output)
 		for name in names where name.hasPrefix("SSDT") {
 			Shell.runStreaming(iasl.path, ["-dl", "-fe", "DSDT.aml", name + ".aml"], currentDirectory: folder.path, output: output)

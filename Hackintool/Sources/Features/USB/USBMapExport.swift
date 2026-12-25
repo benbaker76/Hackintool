@@ -251,7 +251,7 @@ enum USBMapExport {
 		let dsl = folder.appendingPathComponent(name + ".dsl")
 		let aml = folder.appendingPathComponent(name + ".aml")
 		guard (try? source.write(to: dsl, atomically: true, encoding: .utf8)) != nil,
-		      let iasl = Bundle.main.url(forResource: "iasl", withExtension: nil, subdirectory: "Utilities") else { return nil }
+		      let iasl = IASLUpdater.iaslURL else { return nil }
 		Shell.run(iasl.path, ["-p", aml.path, dsl.path])
 		return FileManager.default.fileExists(atPath: aml.path) ? aml : nil
 	}

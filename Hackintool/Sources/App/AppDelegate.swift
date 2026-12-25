@@ -30,6 +30,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 		mainWindowController = windowController
 		windowController.showWindow(nil)
 		windowController.window?.center()
+		IASLUpdater.updateInBackground()
 		#if DEBUG
 		DebugSnapshot.runIfRequested(windowController)
 		#endif
