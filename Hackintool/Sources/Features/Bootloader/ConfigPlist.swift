@@ -141,15 +141,15 @@ final class ConfigPlist {
 	}
 
 	/// Adds a DSDT find/replace patch (e.g. a device rename).
-	func addACPIPatch(find: Data, replace: Data, comment: String) {
+	func addACPIPatch(find: Data, replace: Data, comment: String, count: Int = 0, skip: Int = 0) {
 		switch format {
 		case .clover:
 			add(["Comment": comment, "Disabled": false, "Find": find, "Replace": replace],
 			    to: acpiPatches, matchingKeys: ["Find", "Replace"], enable: ("Disabled", false))
 		case .openCore:
-			add(["Base": "", "BaseSkip": 0, "Comment": comment, "Count": 0, "Enabled": true, "Find": find,
+			add(["Base": "", "BaseSkip": 0, "Comment": comment, "Count": count, "Enabled": true, "Find": find,
 			     "Limit": 0, "Mask": Data(), "OemTableId": Data(), "Replace": replace, "ReplaceMask": Data(),
-			     "Skip": 0, "TableLength": 0, "TableSignature": "DSDT".data(using: .ascii)!],
+			     "Skip": skip, "TableLength": 0, "TableSignature": "DSDT".data(using: .ascii)!],
 			    to: acpiPatches, matchingKeys: ["Find", "Replace"], enable: ("Enabled", true))
 		}
 	}
