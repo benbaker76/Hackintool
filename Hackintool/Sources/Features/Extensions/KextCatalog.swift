@@ -22,6 +22,9 @@ final class KextEntry {
 	let type: String?
 	/// The kext that replaces this one, if it's obsolete.
 	let superseder: String?
+	/// The release tags aren't kext versions (jzrodriguez98's itlwm is tagged 1.9.x for
+	/// AirportItlwm 2.4.1), so the status compares against the project version instead.
+	let ignoresReleaseVersion: Bool
 
 	var installedVersion: String?
 	/// CURRENT_PROJECT_VERSION / MODULE_VERSION from the project on GitHub.
@@ -39,6 +42,7 @@ final class KextEntry {
 		preBuildBash = dictionary["PreBuildBash"] as? String
 		type = dictionary["Type"] as? String
 		superseder = (dictionary["Superseder"] as? String).flatMap { $0.isEmpty ? nil : $0 }
+		ignoresReleaseVersion = dictionary["IgnoreReleaseVersion"] as? Bool ?? false
 		downloadURL = (dictionary["DownloadUrl"] as? String).flatMap(URL.init(string:))
 	}
 
@@ -51,7 +55,14 @@ final class KextEntry {
 		if let url = projectFileURL.flatMap(URL.init(string:)) {
 			return url.lastPathComponent.removingPercentEncoding ?? url.lastPathComponent
 		}
-		return name + ".xcodeproj"
+		return baseName + ".xcodeproj"
+	}
+
+	/// The name without a "(…)" note, which tells a fork from upstream: "AirportItlwm (jzrodriguez98)"
+	/// → "AirportItlwm". Release zips and project files go by this name.
+	var baseName: String {
+		guard let open = name.firstIndex(of: "(") else { return name }
+		return name[..<open].trimmingCharacters(in: .whitespaces)
 	}
 }
 
@@ -63,28 +74,7 @@ enum KextCatalog {
 		return array.map(KextEntry.init(dictionary:))
 			.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
 			.map { entry in
-				let key = (entry.bundleID ?? entry.name).lowercased()
-				if let ver = loaded[key] {
-					let hasAirDropFork = loaded["org.forbiddenitlwm.intelbtpatcher"] != nil
-					switch key {
-					case "intelbtpatcher":
-						if hasAirDropFork {
-							if entry.name == "IntelBTPatcher (BT AirDrop Fork)" { entry.installedVersion = ver }
-						} else if entry.name == "IntelBTPatcher" {
-							entry.installedVersion = ver
-						}
-					case "airportitlwm", "itlwm":
-						if entry.name.contains("Fork") == hasAirDropFork {
-							entry.installedVersion = ver
-						}
-					case "intelbluetoothfirmware":
-						if entry.name.contains("Fork") == hasAirDropFork {
-							entry.installedVersion = ver
-						}
-					default:
-						entry.installedVersion = ver
-					}
-				}
+				entry.installedVersion = loaded[(entry.bundleID ?? entry.baseName).lowercased()]
 				#if DEBUG
 				if SampleData.isEnabled, entry.installedVersion != nil {
 					entry.downloadVersion = SampleData.latestKextVersions[entry.name.lowercased()] ?? entry.installedVersion
@@ -95,7 +85,8 @@ enum KextCatalog {
 	}
 
 	/// Loaded kext versions keyed by the last component of the bundle ID, lowercased
-	/// ("as.vit9696.lilu" → "lilu"), as the original app matched them.
+	/// ("as.vit9696.lilu" → "lilu"), as the original app matched them, and by the whole bundle ID,
+	/// for entries whose BundleID tells a fork from upstream ("org.forbiddenitlwm.IntelBTPatcher").
 	static func loadedKextVersions() -> [String: String] {
 		#if DEBUG
 		if SampleData.isEnabled { return SampleData.loadedKextVersions }
@@ -106,12 +97,11 @@ enum KextCatalog {
 		for line in output.split(separator: "\n") {
 			let fields = line.split(separator: " ", omittingEmptySubsequences: true)
 			guard fields.count >= 7 else { continue }
-			let rawBundleID = String(fields[5]).lowercased()
 			let bundleID = fields[5].split(separator: ".").filter { $0 != "kext" }
 			guard let name = bundleID.last else { continue }
 			let version = fields[6].trimmingCharacters(in: CharacterSet(charactersIn: "()"))
 			versions[name.lowercased()] = version
-			versions[rawBundleID] = version
+			versions[fields[5].lowercased()] = version
 		}
 		return versions
 	}
@@ -145,8 +135,12 @@ enum KextCatalog {
 	/// newer than this one, or the newest build when this macOS is newer than all of them.
 	static func releaseAsset(for entry: KextEntry, in assets: [GitHub.Asset]) -> GitHub.Asset? {
 		var zips = assets.filter { $0.name.lowercased().hasSuffix(".zip") }
-		let baseName = entry.name.split(separator: "(").first.map { $0.trimmingCharacters(in: .whitespaces) } ?? entry.name
-		let name = (entry.bundleID ?? baseName).lowercased()
+		// jzrodriguez98's itlwm publishes Debug and Release builds for each macOS.
+		let releases = zips.filter { !$0.name.uppercased().contains("DEBUG") }
+		if !releases.isEmpty {
+			zips = releases
+		}
+		let name = entry.baseName.lowercased()
 		let named = zips.filter { asset in ["_", "-", "."].contains { asset.name.lowercased().hasPrefix(name + $0) } }
 		if !named.isEmpty {
 			zips = named
@@ -165,8 +159,8 @@ enum KextCatalog {
 			?? assets.first
 	}
 
-	/// The macOS a per-version build is for, from the last "_" part of its name: "BigSur" → [11, 0],
-	/// "Sonoma14.4" → [14, 4].
+	/// The macOS a per-version build is for, from the last "_" or "-" part of its name that names
+	/// one: "BigSur" → [11, 0], "Sonoma14.4" → [14, 4], "AirportItlwm-Tahoe-Release" → [26, 0].
 	private static func macOSVersion(of assetName: String) -> [Int]? {
 		let releases: [(name: String, version: [Int])] = [
 			("HighSierra", [10, 13]), ("Mojave", [10, 14]), ("Catalina", [10, 15]), ("BigSur", [11, 0]),
@@ -176,7 +170,8 @@ enum KextCatalog {
 		for suffix in [".zip", ".kext"] where base.lowercased().hasSuffix(suffix) {
 			base = String(base.dropLast(suffix.count))
 		}
-		guard let last = base.split(separator: "_").last,
+		let parts = base.split(whereSeparator: { $0 == "_" || $0 == "-" })
+		guard let last = parts.last(where: { part in releases.contains { part.hasPrefix($0.name) } }),
 		      let release = releases.first(where: { last.hasPrefix($0.name) }) else { return nil }
 		let number = last.dropFirst(release.name.count).split(separator: ".").compactMap { Int($0) }
 		guard !number.isEmpty else { return release.version }
@@ -194,8 +189,8 @@ enum KextCatalog {
 		} else if let (owner, repository) = entry.repository {
 			base = "https://raw.githubusercontent.com/\(owner)/\(repository)/HEAD/"
 			candidates += [
-				"\(entry.name).xcodeproj/project.pbxproj",
-				"\(entry.name)/\(entry.name).xcodeproj/project.pbxproj",
+				"\(entry.baseName).xcodeproj/project.pbxproj",
+				"\(entry.baseName)/\(entry.baseName).xcodeproj/project.pbxproj",
 			].compactMap { URL(string: base! + $0) }
 		} else if entry.projectURL.contains("sourceforge.net") {
 			candidates += [URL(string: "\(entry.projectURL)/code/HEAD/tree/\(entry.name)/\(entry.name).xcodeproj/project.pbxproj?format=raw")].compactMap { $0 }
@@ -220,7 +215,7 @@ enum KextCatalog {
 		// IOAudioHDA is built by a script and keeps its version in Info.plist. A project's Info.plist
 		// is left alone: NativeDisplayBrightness's says 1.0 for release 0.0.5.
 		if let base = base, !hasProject {
-			for path in ["\(entry.name)/Info.plist", "Info.plist"] {
+			for path in ["\(entry.baseName)/Info.plist", "Info.plist"] {
 				guard let url = URL(string: base + path), let data = try? Data(contentsOf: url),
 				      let plist = try? PropertyListSerialization.propertyList(from: data, options: [], format: nil) as? [String: Any],
 				      let version = plist["CFBundleShortVersionString"] as? String, !version.contains("$") else { continue }

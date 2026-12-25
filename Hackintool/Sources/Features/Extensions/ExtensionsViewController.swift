@@ -42,7 +42,7 @@ final class ExtensionsViewController: NSViewController, SectionContent {
 		guard let installed = entry.installedVersion else {
 			return entry.superseder != nil ? (L("Obsolete"), .secondaryLabelColor, nil) : ("", .clear, nil)
 		}
-		guard let latest = entry.downloadVersion ?? entry.currentVersion else {
+		guard let latest = (entry.ignoresReleaseVersion ? nil : entry.downloadVersion) ?? entry.currentVersion else {
 			return (L("Installed"), .systemBlue, .checkCircle)
 		}
 		return VersionNumber.isNewer(latest, than: installed)
