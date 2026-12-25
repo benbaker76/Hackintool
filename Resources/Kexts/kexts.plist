@@ -904,5 +904,17 @@
 		<key>Type</key>
 		<string>Driver</string>
 	</dict>
+	<dict>
+		<key>BundleID</key>
+		<string>ReYogaSMC</string>
+		<key>Description</key>
+		<string>YogaSMC fork by hoaug-tran with updates for current macOS, Legion/IdeaPad/ThinkPad controls and HP WMI sensors</string>
+		<key>Name</key>
+		<string>ReYogaSMC</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/hoaug-tran/ReYogaSMC</string>
+		<key>Type</key>
+		<string>Lilu</string>
+	</dict>
 </array>
 </plist>
