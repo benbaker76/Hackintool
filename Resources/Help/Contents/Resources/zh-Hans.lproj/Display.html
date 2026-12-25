@@ -1,47 +1,52 @@
 <html lang="zh-Hans">
 <head>
-<title>Display EDID Patching</title>
+<title>显示器 EDID 修补</title>
 <meta charset="UTF-8">
 <meta name="KEYWORDS" content="edid, display">
-<meta name="description" content="Patching Display EDID.">
+<meta name="description" content="修补显示器 EDID。">
 <link rel="stylesheet" href="../css/style.css" media="all" />
 </head>
 <body class="Normal">
-<p>显示器EDID修补</p>
-<p><br>
-</p>
-<p>使用EDID修补你可以进行显示器型号的修改以及添加缩放选项。操作方法如下：<p>     </p>
-<p><p>    1.从显示列表中选择你要编辑的显示器</p>
-<p><p>    2.如果显示器的EDID没有分辨率范围或不好，有选择性地添加/修复分辨率范围<p>   </p>
-<p><p>    3.单击“添加”按钮添加分辨率，再单击分辨率值进行编辑。选中某个分辨率值再点击“删除”按钮即可删除此分辨率。</p>
-<p><p>    4.编辑完成后，点击“导出”按钮在桌面上生成修改好的补丁文件。</p>
-<p>安装</p>
-<p><br></p>
-<p>安装EDID补丁有两种方法：安装显示器补丁文件，以及显示器驱动：</p>
-<p><p>	</p>
-<p class="p6">安装显示器补丁文件：</p>
-<p><br></p>
-<p><p>    •将生成的DisplayVendorID-x文件夹复制到/system/library/displays/contents/resources/overrides（对于El Capitan系统则是/system/library/displays/overrides ）</p>
-<p><p>    •将生成的icons.plist复制到/system/library/displays/contents/resources/overrides（对于El Capitan则是/system/library/displays/overrides）</p>
-<p><br>
-</p>
-<p class="p6">安装显示器驱动：</p>
-<p><br></p>
-<p><p>   •将生成的DisplayEDID-x-x.kext复制到/library/extensions或efi/clover/kexts/other（取决于您的配置）</p>
-<p><br>
-</p>
-<p>注意：在复制文件之前，请先关闭系统完整性保护（SIP)</p>
-<p><br>
-</p>
-<p>其他信息</p>
-<p>对于16:10且想使用缩放分辨率的显示器，可以选择如下类型显示器：</p>
-<p><p>	•iMac显示器</p>
-<p><p>	•MacBook Pro显示器</p>
-<p><p>	•影院高清显示器</p>
-<p><p>	•LED影院显示屏</p>
-<p>对于16:9的，则可以选择：</p>
-<p><p>	•Apple Thunderbolt显示器（此种切勿用在内部显示器上！）</p>
-<p><p>	•iMac视网膜显示</p>
-<p><p>	•MacBook Air显示器</p>
+<a class="Heading1" name="Display">显示器 EDID 修补</a>
+<p>使用 EDID 修补，你可以应用显示器型号覆盖并添加缩放分辨率。</p>
+<ol>
+	<li>从显示器列表中选择你要编辑的显示器</li>
+	<li>&nbsp;可选：添加 / 修正显示器范围（如果你的 EDID 没有这些范围或范围不正确）</li>
+	<li>&nbsp;可选：点按“添加”来添加缩放分辨率，然后点按各项数值进行编辑。
+	选中已添加的分辨率后，可点按“删除”按钮将其移除。</li>
+	<li>&nbsp;点按“导出”按钮，在桌面上生成覆盖文件</li>
+</ol>
+<a class="Heading1" name="Display_Installation">安装</a>
+<p>安装 EDID 补丁有两种方法：显示器覆盖文件和内核扩展：</p>
+<a class="Heading2" name="Display_Overrides">显示器覆盖文件：</a>
+<ul>
+	<li>将 DisplayVendorID-x 文件夹拷贝到
+	/Library/Displays/Contents/Resources/Overrides（对于 &lt; El Capitan 系统则是
+	/System/Library/Displays/Overrides）</li>
+	<li>将 Icons.plist 拷贝到
+	/Library/Displays/Contents/Resources/Overrides（对于 &lt; El Capitan 系统则是
+	/System/Library/Displays/Overrides）</li>
+</ul>
+<a class="Heading2" name="Display_Library_Extensions">内核扩展：</a>
+<ul>
+	<li>将 DisplayEDID-x-x.kext 拷贝到 /Library/Extensions、EFI/OC/Kexts 或
+	EFI/CLOVER/kexts/Other（取决于你的配置）</li>
+</ul>
+<a class="Heading1" name="Display_SIP">系统完整性保护 (SIP)</a>
+<p>你需要先关闭 SIP，才能将文件拷贝到上述位置。</p>
+<a class="Heading1" name="Display_Extra_Info">其他信息</a>
+<p>如果你使用 16:10 显示器并希望使用缩放分辨率，可以选择：</p>
+<ul>
+	<li>iMac 显示器</li>
+	<li>MacBook Pro 显示器</li>
+	<li>影院高清显示器</li>
+	<li>LED 影院显示器</li>
+</ul>
+<p>对于 16:9 显示器并希望使用缩放分辨率，可以选择：</p>
+<ul>
+	<li>Apple Thunderbolt 显示器（切勿用于内置显示器！）</li>
+	<li>iMac 视网膜显示器</li>
+	<li>MacBook Air 显示器</li>
+</ul>
 </body>
 </html>
