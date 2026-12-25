@@ -1,59 +1,68 @@
 <html lang="zh-Hans">
 <head>
-<title>USB Port Patching</title>
+<title>USB 端口映射</title>
 <meta charset="UTF-8">
 <meta name="KEYWORDS" content="usb">
-<meta name="description" content="Patching USB.">
+<meta name="description" content="映射 USB 接口。">
 <link rel="stylesheet" href="../css/style.css" media="all" />
 </head>
 <body class="Normal">
-<p>USB端口修补</p>
-<p><br></p>
-<p>MacOS 10.14.1以上版本暂时没有可用的USB端口限制补丁，这可能导致无法同时使用电脑上的所有USB端口。Rehabman已更新USBInjectAll.kext来包含用于排除端口组的启动标志。</p>
-<p><br>
-</p>
-<p>使用方法</p>
-<p class="p6"><br></p>
-<p>1、将用于端口识别的USBInjectAll.kext放入EFI/CLOVER/kexts/Other，并用四叶草编辑器在config.plist中对DSDT中以下名称重命名四叶草（有哪些就重命名哪些）：</p>
-<p>◦XHCI -&gt; XHC</p>
-<p>◦XHC1 -&gt; XHC</p>
-<p>◦EHC1 -&gt; EH01</p>
-<p>◦EHC2 -&gt; EH02</p>
-<p>2、重启</p>
-<p>3、运行Hackintool，进入“已安装”选项卡，检查USBInjectAll是否正确安装。</p>
-<p>示例：USBInjectAll: Yes (Release-0.7.1)</p>
-<p>4、进入“USB”选项卡查看USB控制器列表。基于USB控制器类型，可能需要安装其他驱动。如需要安装额外驱动，请安装该驱动，然后重新启动再次运行Hackintool。</p>
-<p><br>
-</p>
-<p>以下是额外驱动列表：</p>
-<p>◦8086:8CB1， macOS版本小于&lt; 10.11.1 -&gt; XHCI-9-series.kext</p>
-<p>◦8086:8D31, 8086:A2AF, 8086:A36D, 8086:9DED -&gt; XHCI-unsupported.kext</p>
-<p>◦8086:1E31, 8086:8C31, 8086:8CB1, 8086:8D31, 8086:9C31, 8086:9CB1 -&gt; FakePCIID.kext + FakePCIID_XHCIMux.kext</p>
-<p><br>
-</p>
-<p>5、转到“USB”选项卡，选择USB端口列表中的所有项目，点击“删除”按钮，再点击“刷新”按钮。</p>
-<p>6、在config.plist中添加 -uia_exclude_ss、uia_include=HS01,HS02启动选项后，重新启动，在HS01、HS02两端口连接鼠标和键盘。</p>
-<p>7、运行Hackintool并转到“USB”选项卡，将USB 2.0设备依次插入到系统上所有USB端口，活动的端口将保持绿色高亮，所有未绿色高亮的端口则需要删除。</p>
-<p>8、在config.plist中添加-uia_exclude_hs并删除-uia_exclude_ss 启动选项后重启，再次运行Hackintool进入“USB”选项卡，将一个USB 3.0设备与一个TypeC设备依次插入系统上的所有可用端口（TypeC为双向的），活动的端口将保持绿色高亮，删除那些未绿色高亮的端口。</p>
-<p>9、接下来对于所有保留下来的端口，点击每一个的“类型”，在弹出的下拉列表里选择正确端口类型：</p>
-<p>◦板载设备（如M2蓝牙卡）设置为“Internal”</p>
-<p>◦USB3.0的HSXX端口设置为“USB3”。</p>
-<p>◦内部集线器通常连接到PR11和PR21，设置为“Internal”</p>
-<p>◦对于TypeC，如果它在2.0与3.0下使用相同的HSXX/SSXX，那么选择“TypeC+Sw”，否则选择 “TypeC”</p>
-<p>10、使用“导出”按钮将文件生成到桌面，导出的文件有两种形式，你可以自由选择：</p>
-<p>1.导出USBPorts.kext，并复制到EFI/CLOVER/kexts/Other</p>
-<p>2.导出SSDT-UIAC.aml和SSDT-USBX.aml ，复制到EFI/CLOVER/ACPI/patched</p>
-<p>11、如果生成了SSDT-EC.aml，将其复制到EFI/CLOVER/ACPI/patched</p>
-<p>12、清理不必要的文件，删除启动标志-uia_exclude_ss -uia_exclude_hs uia_include=x，删除USBInjectAll.kext</p>
-<p>13、重新启动，运行Hackintool，进入“USB”选项卡，选择USB端口列表中的所有项目，点击“删除”，然再点击“刷新”，查看所有端口是否正常工作。如果需要更改端口类型，则需要在更改完成后重新导出USBPorts.kext并复制替换；如果修补错误导致端口不正常，请删除USBPorts.kext然后从头再来。<br>
-</p>
-<p class="p8"><br></p>
-<p>关于USB相关的QAQ</p>
-<p><br>
-</p>
-<p>Q:什么是USBPorts.kext？</p>
-<p>A.这是一个用于注入USB端口的无代码驱动。</p>
-<p>Q:我需要SSDT-UIAC.aml吗？</p>
-<p>A.不，此方法使用了USBPorts.kext这个无代码驱动代替它。</p>
+<a class="Heading1" name="USB">USB 端口映射</a>
+<p>macOS 仅使用每个 USB 控制器的前 15 个接口，并且需要知道每个接口的连接器类型。USB 映射会告诉它哪些接口存在以及它们如何连接。Hackintool 会将该映射构建为无代码的 USBPorts.kext。</p>
+
+<a class="Heading2" name="USB_Before">开始之前</a>
+<ul>
+	<li>若要在映射期间看到所有接口，请暂时解除 15 个接口的限制：
+	OpenCore 的 <b>内核 &gt; Quirks &gt; XhciPortLimit</b> 在 macOS 11.2 及更早版本中有效。
+	从 macOS 11.3 起它已不再有效，因此请在加载 USBToolBox.kext
+	（或 USBInjectAll.kext）的情况下进行映射，或分两轮映射控制器
+	（先映射 USB 2 接口，再映射 USB 3 接口）。</li>
+	<li>如果 Hackintool 将某个控制器名称标记为保留（例如 XHC1、
+	EHC1 或 EHC2），请使用 <b>添加重命名…</b> 将 ACPI 重命名添加到你的
+	config.plist，然后重新启动。</li>
+</ul>
+
+<a class="Heading2" name="USB_Mapping">映射</a>
+<ol>
+	<li>打开 USB 部分。使用 <b>清空全部</b>，然后点按刷新，从 macOS 能看到的
+	全新接口列表开始。</li>
+	<li>将 USB 2 设备和 USB 3 设备插入每个接口。对于 Type-C
+	接口，请正反两个方向各插入一次。正在使用的接口会变为绿色，并显示
+	设备的名称和速度。</li>
+	<li>点按 <b>移除未使用</b> 以移除从未插入过设备的接口（或选择接口后点按 <b>删除</b>）。</li>
+	<li>设置每个接口的连接器类型：<ul>
+		<li><b>内建</b>：用于永久连接设备的接口，例如蓝牙模块和内部集线器。</li>
+		<li><b>USB3</b>：用于 USB 3 Type-A 接口的 HSxx 和 SSxx 两个接口。</li>
+		<li><b>TypeC+Sw</b>：如果 Type-C 接口在正反两个方向上使用相同的接口（带有切换开关），
+		<b>TypeC</b>：如果每个方向使用不同的接口。</li>
+	</ul></li>
+	<li>每个控制器保持在 15 个或更少的接口。当控制器接口过多时
+	Hackintool 会发出警告。</li>
+	<li>点按 <b>导出</b>。Hackintool 会将 USBPorts.kext 和 SSDT-USBX.aml
+	（USB 电源属性）写入你选择的文件夹。</li>
+</ol>
+
+<a class="Heading2" name="USB_Install">安装</a>
+<ul>
+	<li>OpenCore：将 USBPorts.kext 拷贝到 EFI/OC/Kexts，将 SSDT-USBX.aml 拷贝到
+	EFI/OC/ACPI，然后将两者都添加到 config.plist。</li>
+	<li>Clover：将 USBPorts.kext 拷贝到 EFI/CLOVER/kexts/Other，将
+	SSDT-USBX.aml 拷贝到 EFI/CLOVER/ACPI/patched。</li>
+	<li>移除 USBToolBox.kext / USBInjectAll.kext 并禁用 XhciPortLimit，
+	然后重新启动。</li>
+</ul>
+
+<a class="Heading2" name="USB_Changes">稍后修改</a>
+<p>使用 <b>导入</b> 加载现有的 USBPorts.kext（或由 USBMap 生成的映射），
+修改后再导出覆盖旧文件。</p>
+
+<p>问：什么是 USBPorts.kext？<br>
+答：它是一个
+<a HREF="https://developer.apple.com/library/archive/documentation/Darwin/Conceptual/KEXTConcept/KEXTConceptAnatomy/kext_anatomy.html">
+无代码内核扩展</a>，用于告诉 macOS 哪些接口存在以及它们属于什么类型。
+它不需要其他 kext。</p>
+<p>问：我需要 SSDT-UIAC.aml 吗？<br>
+答：仅当你仍在使用 USBInjectAll.kext 时才需要。文件 &gt; 导出 &gt; USB SSDT-UIAC…
+可生成它，但推荐使用 USBPorts.kext 的方式。</p>
 </body>
 </html>
