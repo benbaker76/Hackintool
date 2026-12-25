@@ -718,7 +718,7 @@
 		<key>Name</key>
 		<string>RealtekCardReaderFriend</string>
 		<key>ProjectUrl</key>
-		<string>https://github.com/Baio1977/RealtekCardReaderFriend</string>
+		<string>https://github.com/0xFireWolf/RealtekCardReaderFriend</string>
 		<key>Type</key>
 		<string>Lilu</string>
 	</dict>
@@ -913,6 +913,78 @@
 		<string>ReYogaSMC</string>
 		<key>ProjectUrl</key>
 		<string>https://github.com/hoaug-tran/ReYogaSMC</string>
+		<key>Type</key>
+		<string>Lilu</string>
+	</dict>
+	<dict>
+		<key>BundleID</key>
+		<string>IntelBTPatcher</string>
+		<key>Description</key>
+		<string>Lilu plugin that patches Intel Bluetooth drivers on macOS</string>
+		<key>Name</key>
+		<string>IntelBTPatcher</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/OpenIntelWireless/IntelBluetoothFirmware</string>
+		<key>Type</key>
+		<string>Lilu</string>
+	</dict>
+	<dict>
+		<key>BundleID</key>
+		<string>AirportItlwm</string>
+		<key>Description</key>
+		<string>AirportItlwm fork by jzrodriguez98 with AirDrop, AppleVTD, and Sequoia/Tahoe support</string>
+		<key>Name</key>
+		<string>AirportItlwm (WI-FI Fork)</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/jzrodriguez98/itlwm</string>
+		<key>Type</key>
+		<string>Kext</string>
+	</dict>
+	<dict>
+		<key>BundleID</key>
+		<string>itlwm</string>
+		<key>Description</key>
+		<string>itlwm fork by jzrodriguez98 with AppleVTD and Sequoia/Tahoe support</string>
+		<key>Name</key>
+		<string>itlwm (WI-FI Fork)</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/jzrodriguez98/itlwm</string>
+		<key>Type</key>
+		<string>Kext</string>
+	</dict>
+	<dict>
+		<key>BundleID</key>
+		<string>IntelBluetoothFirmware</string>
+		<key>Description</key>
+		<string>IntelBluetoothFirmware fork by lshbluesky with Sequoia/Tahoe fixes</string>
+		<key>Name</key>
+		<string>IntelBluetoothFirmware (BT Fork)</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/lshbluesky/IntelBluetoothFirmware</string>
+		<key>Type</key>
+		<string>Kext</string>
+	</dict>
+	<dict>
+		<key>BundleID</key>
+		<string>IntelBTPatcher</string>
+		<key>Description</key>
+		<string>IntelBTPatcher fork by jzrodriguez98 with AirDrop for Sequoia &amp; Tahoe</string>
+		<key>Name</key>
+		<string>IntelBTPatcher (BT AirDrop Fork)</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/jzrodriguez98/itlwm</string>
+		<key>Type</key>
+		<string>Lilu</string>
+	</dict>
+	<dict>
+		<key>BundleID</key>
+		<string>IntelBTPatcher</string>
+		<key>Description</key>
+		<string>IntelBTPatcher fork by lshbluesky with Sequoia &amp; Tahoe BLE fixes</string>
+		<key>Name</key>
+		<string>IntelBTPatcher (BT Fork)</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/lshbluesky/IntelBluetoothFirmware</string>
 		<key>Type</key>
 		<string>Lilu</string>
 	</dict>
