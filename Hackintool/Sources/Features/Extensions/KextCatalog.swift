@@ -63,7 +63,28 @@ enum KextCatalog {
 		return array.map(KextEntry.init(dictionary:))
 			.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
 			.map { entry in
-				entry.installedVersion = loaded[(entry.bundleID ?? entry.name).lowercased()]
+				let key = (entry.bundleID ?? entry.name).lowercased()
+				if let ver = loaded[key] {
+					let hasAirDropFork = loaded["org.forbiddenitlwm.intelbtpatcher"] != nil
+					switch key {
+					case "intelbtpatcher":
+						if hasAirDropFork {
+							if entry.name == "IntelBTPatcher (BT AirDrop Fork)" { entry.installedVersion = ver }
+						} else if entry.name == "IntelBTPatcher" {
+							entry.installedVersion = ver
+						}
+					case "airportitlwm", "itlwm":
+						if entry.name.contains("Fork") == hasAirDropFork {
+							entry.installedVersion = ver
+						}
+					case "intelbluetoothfirmware":
+						if entry.name.contains("Fork") == hasAirDropFork {
+							entry.installedVersion = ver
+						}
+					default:
+						entry.installedVersion = ver
+					}
+				}
 				#if DEBUG
 				if SampleData.isEnabled, entry.installedVersion != nil {
 					entry.downloadVersion = SampleData.latestKextVersions[entry.name.lowercased()] ?? entry.installedVersion
@@ -85,10 +106,12 @@ enum KextCatalog {
 		for line in output.split(separator: "\n") {
 			let fields = line.split(separator: " ", omittingEmptySubsequences: true)
 			guard fields.count >= 7 else { continue }
+			let rawBundleID = String(fields[5]).lowercased()
 			let bundleID = fields[5].split(separator: ".").filter { $0 != "kext" }
 			guard let name = bundleID.last else { continue }
 			let version = fields[6].trimmingCharacters(in: CharacterSet(charactersIn: "()"))
 			versions[name.lowercased()] = version
+			versions[rawBundleID] = version
 		}
 		return versions
 	}
@@ -122,7 +145,8 @@ enum KextCatalog {
 	/// newer than this one, or the newest build when this macOS is newer than all of them.
 	static func releaseAsset(for entry: KextEntry, in assets: [GitHub.Asset]) -> GitHub.Asset? {
 		var zips = assets.filter { $0.name.lowercased().hasSuffix(".zip") }
-		let name = entry.name.lowercased()
+		let baseName = entry.name.split(separator: "(").first.map { $0.trimmingCharacters(in: .whitespaces) } ?? entry.name
+		let name = (entry.bundleID ?? baseName).lowercased()
 		let named = zips.filter { asset in ["_", "-", "."].contains { asset.name.lowercased().hasPrefix(name + $0) } }
 		if !named.isEmpty {
 			zips = named
