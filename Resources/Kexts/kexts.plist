@@ -998,5 +998,27 @@
 		<key>Type</key>
 		<string>Lilu</string>
 	</dict>
+	<dict>
+		<key>Description</key>
+		<string>Uploads Realtek Bluetooth firmware at boot for 115+ Realtek USB and M.2 controllers (RTL8761BU, RTL8821CE, RTL8822CE, RTL8852BE, RTL8922AU and more)</string>
+		<key>Name</key>
+		<string>RealtekBluetoothFirmware</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/Nguyen12345tt/RealtekBluetoothFirmware</string>
+		<key>Type</key>
+		<string>Kext</string>
+	</dict>
+	<dict>
+		<key>Description</key>
+		<string>Lilu plugin for RealtekBluetoothFirmware: USB idle suspend for deeper C-states and a BLE scanning fix on macOS 12+</string>
+		<key>Name</key>
+		<string>RealtekBTPatcher</string>
+		<key>ProjectFileUrl</key>
+		<string>https://raw.githubusercontent.com/Nguyen12345tt/RealtekBluetoothFirmware/HEAD/RealtekBluetoothFirmware.xcodeproj</string>
+		<key>ProjectUrl</key>
+		<string>https://github.com/Nguyen12345tt/RealtekBluetoothFirmware</string>
+		<key>Type</key>
+		<string>Lilu</string>
+	</dict>
 </array>
 </plist>
