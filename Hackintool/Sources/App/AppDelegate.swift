@@ -19,6 +19,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 		Settings.migrateLegacySettings()
 		#if DEBUG
 		FramebufferSelfTest.runIfRequested()
+		DiskDevicePathSelfTest.runIfRequested()
 		AMDVanillaSelfTest.runIfRequested()
 		RadeonSelfTest.runIfRequested()
 		#endif

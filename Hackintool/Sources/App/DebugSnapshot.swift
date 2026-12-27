@@ -178,6 +178,32 @@ enum DebugSnapshot {
 #endif
 
 #if DEBUG
+/// HACKINTOOL_DEVPATHTEST=1: print the EFI device path of every disk and partition, then quit.
+enum DiskDevicePathSelfTest {
+	static func runIfRequested() {
+		guard ProcessInfo.processInfo.environment["HACKINTOOL_DEVPATHTEST"] != nil else { return }
+		// The example from issue #206: .../NVMe(0x1,40-63-90-21-57-38-25-00)/HD(1,GPT,3349B6B0-4343-11ED-8AE0-005056C00008,0x28,0x64000)
+		let sample: [UInt8] = [0x02, 0x01, 0x0C, 0x00, 0xD0, 0x41, 0x03, 0x0A, 0, 0, 0, 0,
+		                       0x01, 0x01, 0x06, 0x00, 0x00, 0x1D,
+		                       0x03, 0x17, 0x10, 0x00, 1, 0, 0, 0, 0x00, 0x25, 0x38, 0x57, 0x21, 0x90, 0x63, 0x40,
+		                       0x04, 0x01, 0x2A, 0x00, 1, 0, 0, 0, 0x28, 0, 0, 0, 0, 0, 0, 0, 0x00, 0x40, 0x06, 0, 0, 0, 0, 0,
+		                       0xB0, 0xB6, 0x49, 0x33, 0x43, 0x43, 0xED, 0x11, 0x8A, 0xE0, 0x00, 0x50, 0x56, 0xC0, 0x00, 0x08, 0x02, 0x02,
+		                       0x7F, 0xFF, 0x04, 0x00]
+		let parsed = DiskDevicePath.storageAndPartition(inDevicePath: sample)
+		print("sample: \(parsed.storage ?? "nil") \(parsed.guid ?? "nil")")
+		let sata = DiskDevicePath.storageAndPartition(inDevicePath: [0x03, 0x12, 0x0A, 0x00, 0x02, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x7F, 0xFF, 0x04, 0x00])
+		print("sata: \(sata.storage ?? "nil")")
+		let names = IORegistryEntry.services(matching: "IOMedia").compactMap { $0.string("BSD Name") }
+		for name in names.sorted(by: { $0.localizedStandardCompare($1) == .orderedAscending }) {
+			switch DiskDevicePath.path(forBSDName: name, requirePCI: false) {
+			case .success(let path): print("\(name): \(path)")
+			case .failure(let failure): print("\(name): \(failure.message)")
+			}
+		}
+		exit(0)
+	}
+}
+
 /// HACKINTOOL_FBTEST=1: parse every bundled framebuffer table and print a summary, then quit.
 enum FramebufferSelfTest {
 	static func runIfRequested() {

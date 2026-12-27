@@ -125,6 +125,7 @@ final class DisksViewController: NSViewController, SectionContent {
 		copyMenu.addItem(item("Volume UUID", #selector(copyVolumeUUID(_:))))
 		copyMenu.addItem(item("Volume Path", #selector(copyVolumePath(_:))))
 		copyMenu.addItem(item("Media UUID", #selector(copyMediaUUID(_:))))
+		copyMenu.addItem(item("EFI Device Path", #selector(copyEFIDevicePath(_:))))
 		let copyItem = NSMenuItem(title: L("Copy to Clipboard"), action: nil, keyEquivalent: "")
 		copyItem.submenu = copyMenu
 
@@ -186,6 +187,15 @@ final class DisksViewController: NSViewController, SectionContent {
 
 	@objc private func copyMediaUUID(_ sender: Any?) {
 		Pasteboard.copy(clickedPartition?.mediaUUID ?? "")
+	}
+
+	/// For OpenCore's Misc ▸ Entries: append the .efi file's path, e.g. \EFI\ubuntu\shimx64.efi.
+	@objc private func copyEFIDevicePath(_ sender: Any?) {
+		guard let disk = clickedPartition else { return }
+		switch DiskDevicePath.path(forBSDName: disk.bsdName) {
+		case .success(let path): Pasteboard.copy(path)
+		case .failure(let failure): Alerts.error(failure.message)
+		}
 	}
 }
 
