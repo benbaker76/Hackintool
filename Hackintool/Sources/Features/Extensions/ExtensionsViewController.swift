@@ -42,7 +42,9 @@ final class ExtensionsViewController: NSViewController, SectionContent {
 		guard let installed = entry.installedVersion else {
 			return entry.superseder != nil ? (L("Obsolete"), .secondaryLabelColor, nil) : ("", .clear, nil)
 		}
-		guard let latest = (entry.ignoresReleaseVersion ? nil : entry.downloadVersion) ?? entry.currentVersion else {
+		// Without the release, the project version would say "Update" for every kext that's current.
+		let fallback = entry.releaseLookupFailed && !entry.ignoresReleaseVersion ? nil : entry.currentVersion
+		guard let latest = (entry.ignoresReleaseVersion ? nil : entry.downloadVersion) ?? fallback else {
 			return (L("Installed"), .systemBlue, .checkCircle)
 		}
 		return VersionNumber.isNewer(latest, than: installed)
@@ -167,9 +169,13 @@ final class ExtensionsViewController: NSViewController, SectionContent {
 			guard let self = self else { return }
 			self.progressBar.doubleValue = Double(index + 1) / Double(entries.count)
 			self.table.reload()
-		}, completion: { [weak self] in
-			self?.setBusy(false)
-			self?.table.reload()
+		}, completion: { [weak self] error in
+			guard let self = self else { return }
+			self.setBusy(false)
+			self.table.reload()
+			if let error = error {
+				self.output.append(L("Couldn't check the latest releases: %@", error.message) + "\n", color: .systemRed)
+			}
 		})
 	}
 

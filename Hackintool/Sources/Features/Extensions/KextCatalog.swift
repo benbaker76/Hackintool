@@ -31,6 +31,9 @@ final class KextEntry {
 	var currentVersion: String?
 	var downloadVersion: String?
 	var downloadURL: URL?
+	/// The last release lookup failed, so the status can't fall back to the project version:
+	/// acidanthera bumps it right after each release, so it's ahead of the latest release.
+	var releaseLookupFailed = false
 
 	init(dictionary: [String: Any]) {
 		name = dictionary["Name"] as? String ?? "?"
@@ -106,26 +109,41 @@ enum KextCatalog {
 		return versions
 	}
 
-	/// Fills in the latest release and project versions for each entry; `progress` runs on the main queue.
-	static func checkVersions(_ entries: [KextEntry], progress: @escaping (Int) -> Void, completion: @escaping () -> Void) {
+	/// Fills in the latest release and project versions for each entry; `progress` runs on the main
+	/// queue, and so does `completion`, with the error that stopped the release lookups, if any.
+	static func checkVersions(_ entries: [KextEntry], progress: @escaping (Int) -> Void,
+	                          completion: @escaping (GitHub.LookupError?) -> Void) {
 		DispatchQueue.global(qos: .userInitiated).async {
+			var lookupError: GitHub.LookupError?
 			for (index, entry) in entries.enumerated() {
 				if let repository = entry.repository {
-					let semaphore = DispatchSemaphore(value: 0)
-					// Called back off the main queue so this loop can wait for it.
-					GitHub.latestRelease(owner: repository.owner, repository: repository.repository, queue: nil) { release in
-						if let release = release, let asset = releaseAsset(for: entry, in: release.assets) {
-							entry.downloadURL = asset.downloadURL
-							entry.downloadVersion = release.version
+					entry.releaseLookupFailed = false
+					if case .rateLimited? = lookupError {
+						// Every further request would fail too, and would only push the reset back.
+						entry.releaseLookupFailed = true
+					} else {
+						let semaphore = DispatchSemaphore(value: 0)
+						// Called back off the main queue so this loop can wait for it.
+						GitHub.fetchLatestRelease(owner: repository.owner, repository: repository.repository, queue: nil) { result in
+							switch result {
+							case .success(let release):
+								if let release = release, let asset = releaseAsset(for: entry, in: release.assets) {
+									entry.downloadURL = asset.downloadURL
+									entry.downloadVersion = release.version
+								}
+							case .failure(let error):
+								entry.releaseLookupFailed = true
+								lookupError = error
+							}
+							semaphore.signal()
 						}
-						semaphore.signal()
+						semaphore.wait()
 					}
-					semaphore.wait()
 				}
 				entry.currentVersion = projectVersion(for: entry)
 				DispatchQueue.main.async { progress(index) }
 			}
-			DispatchQueue.main.async(execute: completion)
+			DispatchQueue.main.async { completion(lookupError) }
 		}
 	}
 

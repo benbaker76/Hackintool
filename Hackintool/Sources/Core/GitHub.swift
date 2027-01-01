@@ -30,19 +30,63 @@ enum GitHub {
 		let size: Int
 	}
 
-	/// Fetches the latest release of owner/repository; calls back on `queue` (nil: the session's own queue).
-	static func latestRelease(owner: String, repository: String, queue: DispatchQueue? = .main, completion: @escaping (Release?) -> Void) {
+	enum LookupError: Error {
+		/// GitHub allows 60 API requests an hour without signing in; `reset` is when the count restarts.
+		case rateLimited(reset: Date?)
+		case failed
+
+		var message: String {
+			switch self {
+			case .rateLimited(let reset):
+				guard let reset = reset else { return L("GitHub's limit of 60 checks an hour was reached. Try again later.") }
+				let time = DateFormatter.localizedString(from: reset, dateStyle: .none, timeStyle: .short)
+				return L("GitHub's limit of 60 checks an hour was reached. Try again after %@.", time)
+			case .failed:
+				return L("GitHub could not be reached.")
+			}
+		}
+	}
+
+	/// Fetches the latest release of owner/repository: nil when the repository has no releases.
+	/// Calls back on `queue` (nil: the session's own queue).
+	static func fetchLatestRelease(owner: String, repository: String, queue: DispatchQueue? = .main,
+	                               completion: @escaping (Result<Release?, LookupError>) -> Void) {
 		let url = URL(string: "https://api.github.com/repos/\(owner)/\(repository)/releases/latest")!
 		var request = URLRequest(url: url)
 		request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
-		URLSession.shared.dataTask(with: request) { data, _, _ in
-			let release = data.flatMap(parseRelease)
+		URLSession.shared.dataTask(with: request) { data, response, _ in
+			let result: Result<Release?, LookupError>
+			let http = response as? HTTPURLResponse
+			switch http?.statusCode {
+			case 200?:
+				result = data.flatMap(parseRelease).map { .success($0) } ?? .failure(.failed)
+			case 404?:
+				result = .success(nil)
+			case 429?,
+			     403? where header("X-RateLimit-Remaining", in: http) == "0":
+				let reset = header("X-RateLimit-Reset", in: http).flatMap(TimeInterval.init)
+				result = .failure(.rateLimited(reset: reset.map(Date.init(timeIntervalSince1970:))))
+			default:
+				result = .failure(.failed)
+			}
 			if let queue = queue {
-				queue.async { completion(release) }
+				queue.async { completion(result) }
 			} else {
-				completion(release)
+				completion(result)
 			}
 		}.resume()
+	}
+
+	/// A response header, matched without regard to case (value(forHTTPHeaderField:) needs macOS 10.15).
+	private static func header(_ name: String, in response: HTTPURLResponse?) -> String? {
+		return response?.allHeaderFields.first { ($0.key as? String)?.caseInsensitiveCompare(name) == .orderedSame }?.value as? String
+	}
+
+	/// The latest release, or nil when there is none or GitHub couldn't be asked.
+	static func latestRelease(owner: String, repository: String, queue: DispatchQueue? = .main, completion: @escaping (Release?) -> Void) {
+		fetchLatestRelease(owner: owner, repository: repository, queue: queue) { result in
+			completion((try? result.get()) ?? nil)
+		}
 	}
 
 	/// owner/repository from a project URL such as https://github.com/acidanthera/Lilu.
